@@ -11,45 +11,50 @@ moon.addEventListener('click', () => {
   moon.setAttribute('aria-pressed', String(isOpen));
 });
 
-// The headline names the chosen devices. It is erased back to what both sentences share, then typed.
+// The headline names the chosen devices. Only its start is erased and typed: the end is the same for all four.
 const punch = document.getElementById('punch');
+const sentences = ['iphone-iphone', 'iphone-mac', 'mac-iphone', 'mac-mac'].map((pair) => punch.getAttribute(`data-${pair}`));
+let ending = sentences[0];
+while (!sentences.every((sentence) => sentence.endsWith(ending))) ending = ending.slice(1);
+
 const typed = document.createElement('span');
 const untyped = document.createElement('span');
 typed.className = 'typed';
 untyped.className = 'untyped';
-let sentence = punch.textContent;
-let shown = sentence.length;
+let start = punch.textContent.slice(0, -ending.length);
+let shown = start.length;
 let typing = 0;
 
-// The letters still to come are there but invisible, so the lines never break differently while typing.
+// The letters still to come are there but invisible, so the ending keeps its place while typing.
 function draw() {
-  typed.textContent = sentence.slice(0, shown);
-  untyped.textContent = sentence.slice(shown);
+  typed.textContent = start.slice(0, shown);
+  untyped.textContent = start.slice(shown);
 }
 
 function typePunch() {
   const { films, watches } = document.body.dataset;
-  const next = punch.getAttribute(`data-${films}-${watches}`);
+  const sentence = punch.getAttribute(`data-${films}-${watches}`);
+  const next = sentence.slice(0, -ending.length);
   clearTimeout(typing);
-  punch.setAttribute('aria-label', next);
+  punch.setAttribute('aria-label', sentence);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    sentence = next;
+    start = next;
     shown = next.length;
     return draw();
   }
   let shared = 0;
-  while (shared < next.length && next[shared] === sentence[shared]) shared += 1;
+  while (shared < next.length && next[shared] === start[shared]) shared += 1;
   punch.classList.add('typing');
   const step = () => {
-    if (sentence !== next && shown > shared) shown -= 1;
+    if (start !== next && shown > shared) shown -= 1;
     else {
-      sentence = next;
+      start = next;
       shown = Math.min(shown + 1, next.length);
     }
     draw();
-    if (sentence === next && shown === next.length) {
+    if (start === next && shown === next.length) {
       typing = setTimeout(() => punch.classList.remove('typing'), 900);
-    } else typing = setTimeout(step, sentence === next ? 26 : 10);
+    } else typing = setTimeout(step, start === next ? 55 : 28);
   };
   step();
 }
@@ -60,15 +65,15 @@ function keepRoom() {
   copy.removeAttribute('id');
   copy.style.cssText = `position: absolute; visibility: hidden; min-height: 0; width: ${punch.offsetWidth}px`;
   punch.after(copy);
-  const heights = ['iphone-iphone', 'iphone-mac', 'mac-iphone', 'mac-mac'].map((pair) => {
-    copy.textContent = punch.getAttribute(`data-${pair}`);
+  const heights = sentences.map((sentence) => {
+    copy.textContent = sentence;
     return copy.offsetHeight;
   });
   copy.remove();
   punch.style.minHeight = `${Math.max(...heights)}px`;
 }
 draw();
-punch.replaceChildren(typed, untyped);
+punch.replaceChildren(typed, untyped, ending);
 keepRoom();
 addEventListener('resize', keepRoom);
 

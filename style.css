@@ -144,7 +144,7 @@ footer p { max-width: 80ch; margin-top: 12px; }
   .watcher.iphone { right: 2%; }
   .films-iphone.iphone { left: 2%; }
   .mix { width: 100%; max-width: 420px; }
-  .swap span { padding: 0 8px 0 12px; }
+  .swap span { padding: 0 8px 0 12px; font-size: 16px; }
   .swap button { width: 5em; }
   .price { align-items: start; }
 }
