@@ -11,13 +11,16 @@ moon.addEventListener('click', () => {
   moon.setAttribute('aria-pressed', String(isOpen));
 });
 
+// Each side can be an iPhone or a Mac: the page's data-films and data-watches decide which drawings show.
 const swaps = document.querySelectorAll('.swap button');
-function letFilm(device) {
-  document.body.dataset.films = device;
-  for (const swap of swaps) swap.setAttribute('aria-pressed', String(swap.dataset.films === device));
-}
 for (const swap of swaps) {
-  swap.addEventListener('click', () => letFilm(swap.dataset.films));
+  swap.addEventListener('click', () => {
+    const { side, device } = swap.dataset;
+    document.body.dataset[side] = device;
+    for (const other of swaps) {
+      if (other.dataset.side === side) other.setAttribute('aria-pressed', String(other.dataset.device === device));
+    }
+  });
 }
 
 const form = document.getElementById('form');

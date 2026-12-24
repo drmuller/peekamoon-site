@@ -58,11 +58,12 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 #moon[aria-pressed="true"] img { clip-path: circle(72%); animation: open 1.5s .7s cubic-bezier(.65, 0, .25, 1) backwards; }
 @keyframes open { from { clip-path: circle(0); } }
 
-/* The page's data-films says which device is the camera, on the left. The iPhone on the right always watches. */
+/* The page's data-films says which device is on the left, filming, and data-watches which one is on the right. */
 .stage { position: relative; padding-bottom: 13%; }
 .device { position: absolute; bottom: 0; text-align: center; line-height: 1.25; }
 .device b { display: block; font-size: 19px; }
 .mac { left: -2%; width: 50%; }
+.watcher.mac { left: auto; right: -2%; }
 .iphone { right: 6%; width: 25%; }
 .case { display: block; background: #d9d4e2; box-shadow: 0 18px 40px rgb(10 6 24 / .5); }
 .mac .case { width: 86%; margin: auto; padding: 2.2%; border-radius: 14px 14px 4px 4px; }
@@ -76,20 +77,21 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .watches img { object-position: 60% 66%; }
 .role { font-size: 16px; white-space: nowrap; }
 .role.films { color: var(--moon); }
-.camera { transition: opacity .4s ease, transform .5s cubic-bezier(.65, 0, .25, 1); }
-.camera.iphone { left: 8%; right: auto; }
-[data-films="mac"] .camera.iphone, [data-films="iphone"] .camera.mac { opacity: 0; visibility: hidden; transform: translateY(16px); }
-[data-films="mac"] .when-iphone, [data-films="iphone"] .when-mac { display: none; }
+.device { transition: opacity .4s ease, transform .5s cubic-bezier(.65, 0, .25, 1); }
+.films-iphone.iphone { left: 8%; right: auto; }
+:is([data-films="mac"] .films-iphone, [data-films="iphone"] .films-mac, [data-watches="mac"] .watches-iphone, [data-watches="iphone"] .watches-mac):not(.device) { display: none; }
+:is([data-films="mac"] .films-iphone, [data-films="iphone"] .films-mac, [data-watches="mac"] .watches-iphone, [data-watches="iphone"] .watches-mac).device { opacity: 0; visibility: hidden; transform: translateY(16px); }
 
-.swap { isolation: isolate; display: inline-flex; flex-wrap: wrap; align-items: center; padding: 5px; border-radius: 32px; background: var(--dusk); }
-.hero .swap { margin: 0 0 24px; }
+.mix { display: grid; gap: 10px; width: fit-content; }
+.swap { isolation: isolate; display: flex; align-items: center; padding: 5px; border-radius: 32px; background: var(--dusk); }
+.hero .mix { margin: 0 0 24px; }
 .hero .button { display: flex; width: fit-content; }
-.swap span { padding: 0 12px 0 16px; color: var(--haze); font-weight: 600; }
-.swap button { position: relative; width: 7.4em; min-height: 46px; padding: 0; border: 0; border-radius: 23px; background: none; color: var(--linen); font: inherit; font-weight: 700; cursor: pointer; transition: color .3s ease; }
+.swap span { flex: 1; padding: 0 20px 0 16px; white-space: nowrap; color: var(--haze); font-weight: 600; }
+.swap button { position: relative; width: 5.6em; min-height: 46px; padding: 0; border: 0; border-radius: 23px; background: none; color: var(--linen); font: inherit; font-weight: 700; cursor: pointer; transition: color .3s ease; }
 .swap button[aria-pressed="true"] { color: var(--night); }
 /* The light pill belongs to the first button and slides under the second. Both buttons have the same width. */
-.swap button[data-films="iphone"]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--linen); transition: transform .38s cubic-bezier(.3, 1.25, .5, 1); }
-[data-films="mac"] .swap button[data-films="iphone"]::before { transform: translateX(100%); }
+.swap button[data-device="iphone"]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--linen); transition: transform .38s cubic-bezier(.3, 1.25, .5, 1); }
+.swap button[data-device="iphone"][aria-pressed="false"]::before { transform: translateX(100%); }
 
 .home { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 6vw; align-items: center; padding-block: clamp(56px, 8vw, 112px); background: #241d3a; }
 .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; }
@@ -137,11 +139,17 @@ footer p { max-width: 80ch; margin-top: 12px; }
   .hero { gap: 40px; padding-top: 8px; }
   .stage { width: 100%; max-width: 480px; margin-inline: auto; padding-bottom: 20%; }
   .iphone { right: 0; width: 29%; }
-  .camera.iphone { left: 2%; }
-  .swap span { width: 100%; padding: 6px 14px; }
-  .swap { display: flex; border-radius: 26px; }
-  .swap button { flex: 1 1 40%; }
+  .watcher.iphone { right: 2%; }
+  .films-iphone.iphone { left: 2%; }
+  .mix { width: 100%; max-width: 420px; }
+  .swap span { padding: 0 8px 0 12px; }
+  .swap button { width: 5em; }
   .price { align-items: start; }
+}
+@media (max-width: 374px) {
+  .swap { flex-wrap: wrap; border-radius: 26px; }
+  .swap span { flex: 0 0 100%; padding-block: 4px; }
+  .swap button { flex: 1 1 40%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

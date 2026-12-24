@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peekamoon : deux iPhone suffisent pour faire un babyphone</title>
-  <meta name="description" content="Un ancien iPhone filme bébé, l’autre reste avec vous. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <meta name="description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
   <meta property="og:title" content="Peekamoon : deux iPhone suffisent pour faire un babyphone">
-  <meta property="og:description" content="Un ancien iPhone filme bébé, l’autre reste avec vous. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <meta property="og:description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
   <meta name="theme-color" content="#181428">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-films="iphone">
+<body data-films="iphone" data-watches="iphone">
   <p id="draft" hidden>Brouillon : à compléter dans config.js avant la mise en ligne.</p>
   <header>
     <a class="name" href="./"><img src="icon.svg" alt="" width="36" height="36">Peekamoon</a>
@@ -21,36 +21,37 @@
     <section class="hero">
       <div>
         <h1>Deux iPhone suffisent pour faire un babyphone.</h1>
-        <p class="lead">L’ancien filme bébé, l’autre reste avec vous. Sur le Wi‑Fi de la maison, sans passer par Internet.</p>
-        <div class="swap" role="group" aria-label="Qui filme ?">
-          <span>Qui filme ?</span>
-          <button type="button" data-films="iphone" aria-pressed="true">Un iPhone</button><button type="button" data-films="mac" aria-pressed="false">Un Mac</button>
+        <p class="lead">L’un filme bébé, l’autre reste avec vous. Un Mac marche aussi, d’un côté comme de l’autre. Sur le Wi‑Fi de la maison, sans passer par Internet.</p>
+        <div class="mix">
+          <div class="swap" role="group" aria-label="Filme bébé"><span>Filme bébé</span><button type="button" data-side="films" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="films" data-device="mac" aria-pressed="false">Mac</button></div>
+          <div class="swap" role="group" aria-label="Reste avec vous"><span>Reste avec vous</span><button type="button" data-side="watches" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button></div>
         </div>
         <a class="button" href="#signup">Prévenez-moi</a>
-        <p class="soon when-iphone">Sortie prévue en mars 2027. 9,99 € une seule fois.</p>
-        <p class="soon when-mac">Le Mac arrivera ensuite, dans une prochaine version.</p>
+        <p class="soon">Sortie prévue en mars 2027. 9,99 € une seule fois.</p>
       </div>
       <div class="stage">
         <button id="moon" type="button" aria-label="Ouvrir ou fermer la lune" aria-pressed="true"><span class="eye"><img src="room.svg" alt="Dessin d’un bébé endormi dans son lit, la nuit" width="800" height="800"></span></button>
-        <p class="device camera mac"><span class="case"><span class="screen films"><img src="icon.svg" alt=""></span></span><span class="base"></span><b>Mac</b> <span class="role films">Filme bébé</span></p>
-        <p class="device camera iphone"><span class="case"><span class="screen films"><img src="icon.svg" alt=""></span></span><b>iPhone</b> <span class="role films">Filme bébé</span></p>
-        <p class="device iphone"><span class="case"><span class="screen watches"><img src="room.svg" alt=""></span></span><b>iPhone</b> <span class="role">Avec vous</span></p>
+        <p class="device films-mac mac"><span class="case"><span class="screen films"><img src="icon.svg" alt=""></span></span><span class="base"></span><b>Mac</b> <span class="role films">Filme bébé</span></p>
+        <p class="device films-iphone iphone"><span class="case"><span class="screen films"><img src="icon.svg" alt=""></span></span><b>iPhone</b> <span class="role films">Filme bébé</span></p>
+        <p class="device watcher watches-iphone iphone"><span class="case"><span class="screen watches"><img src="room.svg" alt=""></span></span><b>iPhone</b> <span class="role">Avec vous</span></p>
+        <p class="device watcher watches-mac mac"><span class="case"><span class="screen watches"><img src="room.svg" alt=""></span></span><span class="base"></span><b>Mac</b> <span class="role">Avec vous</span></p>
       </div>
     </section>
 
     <section class="home">
       <div class="top">
         <h2>Posez l’un, gardez l’autre</h2>
-        <div class="swap" role="group" aria-label="Qui filme ?">
-          <span>Qui filme ?</span>
-          <button type="button" data-films="iphone" aria-pressed="true">Un iPhone</button><button type="button" data-films="mac" aria-pressed="false">Un Mac</button>
+        <div class="mix">
+          <div class="swap" role="group" aria-label="Filme bébé"><span>Filme bébé</span><button type="button" data-side="films" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="films" data-device="mac" aria-pressed="false">Mac</button></div>
+          <div class="swap" role="group" aria-label="Reste avec vous"><span>Reste avec vous</span><button type="button" data-side="watches" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button></div>
         </div>
       </div>
-      <img class="when-mac" src="home-mac.svg" alt="Dessin d’une maison : un Mac filme dans la chambre, un iPhone montre bébé dans le salon" width="1000" height="600">
-      <img class="when-iphone" src="home-iphone.svg" alt="Dessin d’une maison : un iPhone filme dans la chambre, un autre montre bébé dans le salon" width="1000" height="600">
+      <img class="films-iphone watches-iphone" src="home-iphone.svg" alt="Dessin d’une maison : un iPhone filme dans la chambre, un autre montre bébé dans le salon" width="1000" height="600">
+      <img class="films-iphone watches-mac" src="home-iphone-mac.svg" alt="Dessin d’une maison : un iPhone filme dans la chambre, un Mac montre bébé dans le salon" width="1000" height="600">
+      <img class="films-mac watches-iphone" src="home-mac.svg" alt="Dessin d’une maison : un Mac filme dans la chambre, un iPhone montre bébé dans le salon" width="1000" height="600">
+      <img class="films-mac watches-mac" src="home-mac-mac.svg" alt="Dessin d’une maison : un Mac filme dans la chambre, un autre montre bébé dans le salon" width="1000" height="600">
       <div>
-        <ol class="when-mac"><li><h3>Bientôt : posez un Mac près du lit</h3><p>Le Mac arrivera après la version iPhone.</p></li><li><h3>Associez-le de la même façon</h3><p>Le même code à scanner, une seule fois.</p></li><li><h3>Gardez l’iPhone avec vous</h3><p>Vous utilisez la même app, avec les mêmes alertes.</p></li></ol>
-        <ol class="when-iphone"><li><h3>Posez un iPhone près du lit</h3><p>Un ancien convient, s’il a iOS 18 (iPhone XR, XS ou plus récent). Branchez-le.</p></li><li><h3>Associez les deux</h3><p>Scannez le code affiché, une seule fois. Il n’y a pas de mot de passe à retenir.</p></li><li><h3>Gardez l’autre avec vous</h3><p>Vous voyez et entendez bébé, avec une alerte en cas de bruit.</p></li></ol>
+        <ol><li><h3 class="films-iphone">Posez un iPhone près du lit</h3><p class="films-iphone">Un ancien convient, s’il a iOS 18 (iPhone XR, XS ou plus récent). Branchez-le.</p><h3 class="films-mac">Posez un Mac près du lit</h3><p class="films-mac">Branchez-le et laissez-le ouvert.</p></li><li><h3>Associez les deux</h3><p>Scannez le code affiché, une seule fois. Il n’y a pas de mot de passe à retenir.</p></li><li><h3>Gardez l’autre avec vous</h3><p>Vous voyez et entendez bébé, avec une alerte en cas de bruit.</p></li></ol>
         <p class="promise">L’image va directement d’un appareil à l’autre.</p>
       </div>
     </section>
@@ -78,7 +79,7 @@
       </div>
       <div>
         <h3>Ce qu’il vous faut</h3>
-        <ul><li>Deux iPhone ou iPad avec iOS 18 ou plus récent</li><li>Le même Wi‑Fi pour les deux, pas un réseau invité</li><li>Une prise près de l’appareil qui filme, avec Peekamoon ouvert</li></ul>
+        <ul><li>Deux appareils, au choix : iPhone ou iPad (iOS 18 ou plus récent), Mac (macOS 15 ou plus récent)</li><li>Le même Wi‑Fi pour les deux, pas un réseau invité</li><li>Une prise près de l’appareil qui filme, avec Peekamoon ouvert</li></ul>
         <p>Peekamoon aide à voir et entendre. Il ne surveille ni la respiration ni la santé, et ne remplace pas votre présence.</p>
       </div>
     </section>
