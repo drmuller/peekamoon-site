@@ -16,13 +16,8 @@ function letFilm(device) {
   document.body.dataset.films = device;
   for (const swap of swaps) swap.setAttribute('aria-pressed', String(swap.dataset.films === device));
 }
-// The page swaps once by itself, to show that it can. A click before then cancels it.
-const showOnce = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : setTimeout(() => letFilm('iphone'), 4500);
 for (const swap of swaps) {
-  swap.addEventListener('click', () => {
-    clearTimeout(showOnce);
-    letFilm(swap.dataset.films);
-  });
+  swap.addEventListener('click', () => letFilm(swap.dataset.films));
 }
 
 const form = document.getElementById('form');

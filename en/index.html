@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peekamoon: your Mac or iPhone becomes a baby monitor</title>
-  <meta name="description" content="Your Mac or your iPhone films the baby, and the other stays with you. A private video baby monitor with no subscription, on your home Wi-Fi. Leave your email to hear when it’s out.">
-  <meta property="og:title" content="Peekamoon: your Mac or iPhone becomes a baby monitor">
-  <meta property="og:description" content="Your Mac or your iPhone films the baby, and the other stays with you. A private video baby monitor with no subscription, on your home Wi-Fi. Leave your email to hear when it’s out.">
+  <title>Peekamoon: two iPhones make a baby monitor</title>
+  <meta name="description" content="An old iPhone films the baby, and the other stays with you. A private video baby monitor with no subscription and no account, on your home Wi-Fi. Leave your email to hear when it’s out.">
+  <meta property="og:title" content="Peekamoon: two iPhones make a baby monitor">
+  <meta property="og:description" content="An old iPhone films the baby, and the other stays with you. A private video baby monitor with no subscription and no account, on your home Wi-Fi. Leave your email to hear when it’s out.">
   <meta name="theme-color" content="#181428">
   <link rel="icon" href="../icon.svg">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body data-films="mac">
+<body data-films="iphone">
   <p id="draft" hidden>Draft: fill in config.js before putting this online.</p>
   <header>
     <a class="name" href="./"><img src="../icon.svg" alt="" width="36" height="36">Peekamoon</a>
@@ -20,19 +20,21 @@
   <main>
     <section class="hero">
       <div>
-        <h1>Your Mac or your iPhone becomes the baby monitor.</h1>
-        <p class="lead">One films the baby, the other stays with you. On your home Wi‑Fi, without using the internet.</p>
+        <h1>Two iPhones make a baby monitor.</h1>
+        <p class="lead">The old one films the baby, the other stays with you. On your home Wi‑Fi, without using the internet.</p>
         <div class="swap" role="group" aria-label="Which one films?">
           <span>Which one films?</span>
-          <button type="button" data-films="mac" aria-pressed="true">The Mac</button><button type="button" data-films="iphone" aria-pressed="false">The iPhone</button>
+          <button type="button" data-films="iphone" aria-pressed="true">An iPhone</button><button type="button" data-films="mac" aria-pressed="false">A Mac</button>
         </div>
         <a class="button" href="#signup">Tell me when it’s out</a>
-        <p class="soon">Planned for March 2027. €9.99, paid once.</p>
+        <p class="soon when-iphone">Planned for March 2027. €9.99, paid once.</p>
+        <p class="soon when-mac">The Mac comes next, in a later version.</p>
       </div>
       <div class="stage">
         <button id="moon" type="button" aria-label="Open or close the moon" aria-pressed="true"><span class="eye"><img src="../room.svg" alt="Drawing of a baby asleep in a crib at night" width="800" height="800"></span></button>
-        <p class="device mac"><span class="case"><span class="screen"><img class="films" src="../icon.svg" alt=""><img class="watches" src="../room.svg" alt=""></span></span><span class="base"></span><b>Mac</b> <span class="role"><span class="films">Films the baby</span><span class="watches">Stays with you</span></span></p>
-        <p class="device iphone"><span class="case"><span class="screen"><img class="films" src="../icon.svg" alt=""><img class="watches" src="../room.svg" alt=""></span></span><b>iPhone</b> <span class="role"><span class="films">Films the baby</span><span class="watches">Stays with you</span></span></p>
+        <p class="device camera mac"><span class="case"><span class="screen films"><img src="../icon.svg" alt=""></span></span><span class="base"></span><b>Mac</b> <span class="role films">Films the baby</span></p>
+        <p class="device camera iphone"><span class="case"><span class="screen films"><img src="../icon.svg" alt=""></span></span><b>iPhone</b> <span class="role films">Films the baby</span></p>
+        <p class="device iphone"><span class="case"><span class="screen watches"><img src="../room.svg" alt=""></span></span><b>iPhone</b> <span class="role">Stays with you</span></p>
       </div>
     </section>
 
@@ -41,31 +43,31 @@
         <h2>Set one down, keep the other</h2>
         <div class="swap" role="group" aria-label="Which one films?">
           <span>Which one films?</span>
-          <button type="button" data-films="mac" aria-pressed="true">The Mac</button><button type="button" data-films="iphone" aria-pressed="false">The iPhone</button>
+          <button type="button" data-films="iphone" aria-pressed="true">An iPhone</button><button type="button" data-films="mac" aria-pressed="false">A Mac</button>
         </div>
       </div>
-      <img class="when-mac" src="../home-mac.svg" alt="Drawing of a house: the Mac films in the bedroom, and the iPhone shows the baby in another room" width="1000" height="600">
-      <img class="when-iphone" src="../home-iphone.svg" alt="Drawing of a house: the iPhone films in the bedroom, and the Mac shows the baby in another room" width="1000" height="600">
+      <img class="when-mac" src="../home-mac.svg" alt="Drawing of a house: a Mac films in the bedroom, and an iPhone shows the baby in the living room" width="1000" height="600">
+      <img class="when-iphone" src="../home-iphone.svg" alt="Drawing of a house: an iPhone films in the bedroom, and another shows the baby in the living room" width="1000" height="600">
       <div>
-        <ol class="when-mac"><li><h3>Put the Mac near the crib</h3><p>Point its camera at the baby and plug it in.</p></li><li><h3>Turn the camera on</h3><p>The moon opens when the picture is live.</p></li><li><h3>Keep the iPhone with you</h3><p>Watch and listen in Safari, with your password.</p></li></ol>
-        <ol class="when-iphone"><li><h3>Put the iPhone near the crib</h3><p>Plug it in and open the Peekamoon page in Safari.</p></li><li><h3>Choose the iPhone as the camera</h3><p>It’s in the menu. Its screen can go black while it films.</p></li><li><h3>Keep the Mac with you</h3><p>The picture and sound arrive in the Mac’s window.</p></li></ol>
-        <p class="promise">Either way, the picture goes straight from one device to the other.</p>
+        <ol class="when-mac"><li><h3>Later: put a Mac near the crib</h3><p>The Mac comes after the iPhone version.</p></li><li><h3>Pair it the same way</h3><p>The same code to scan, just once.</p></li><li><h3>Keep the iPhone with you</h3><p>You use the same app, with the same alerts.</p></li></ol>
+        <ol class="when-iphone"><li><h3>Put an iPhone near the crib</h3><p>An old one is fine if it has iOS 18 (iPhone XR, XS or newer). Plug it in.</p></li><li><h3>Pair the two</h3><p>Scan the code it shows, just once. There is no password to remember.</p></li><li><h3>Keep the other with you</h3><p>You see and hear the baby, with an alert when there’s noise.</p></li></ol>
+        <p class="promise">The picture goes straight from one device to the other.</p>
       </div>
     </section>
 
     <section class="secure">
       <h2>The video stays between your devices</h2>
       <div class="ways">
-        <div><img src="../secure-home.svg" alt="Drawing: the Mac and the iPhone are linked inside the house, and the internet stays outside, crossed out" width="560" height="300"><h3>At home, no internet</h3><p>The picture travels over your Wi‑Fi, from one device to the other. It doesn’t leave the house or pass through any cloud.</p></div>
-        <div><img src="../secure-away.svg" alt="Drawing: a tunnel closed with a padlock links the Mac at home to an iPhone far away, below the internet" width="560" height="300"><h3>Away, through an encrypted tunnel</h3><p>Only if you turn it on. The picture crosses the internet encrypted end to end with Tailscale, an app you install on both devices. Only they can read it.</p></div>
+        <div><img src="../secure-home.svg" alt="Drawing: two iPhones are linked inside the house, and the internet stays outside, crossed out" width="560" height="300"><h3>At home, no internet</h3><p>The picture travels over your Wi‑Fi, from one device to the other. It doesn’t leave the house or pass through any cloud.</p></div>
+        <div><img src="../secure-away.svg" alt="Drawing: a tunnel closed with a padlock links the iPhone at home to another far away, below the internet" width="560" height="300"><h3>Away from home, through an encrypted tunnel</h3><p>This is planned, and only if you want it. The picture crosses the internet encrypted end to end, with the Tailscale app on both devices. Only they can read it.</p></div>
       </div>
-      <ul><li>A password you choose, blocked after five wrong tries</li><li>Video that is always encrypted, even on your Wi‑Fi</li><li>No recordings, and no Peekamoon account</li></ul>
+      <ul><li>Only devices you pair can watch</li><li>Video that is always encrypted, even on your Wi‑Fi</li><li>No recordings, and no account to create</li></ul>
     </section>
 
     <section class="night">
       <h2>What it does at night</h2>
-      <dl><div><dt>See in the dark*</dt><dd>When the room is dark, the app brightens the picture so you can see the baby.</dd></div><div><dt>Hear the baby</dt><dd>Sound comes with the picture. If you watch on the iPhone, an alert tells you about noise while the page is open.</dd></div><div><dt>Look closer</dt><dd>Zoom with two fingers to see their face.</dd></div></dl>
-      <p class="note">* This isn’t infrared night vision. The result depends on the quality of the camera, especially the Mac’s, and it needs a little light. In full darkness, keep a small night light on.</p>
+      <dl><div><dt>See in the dark*</dt><dd>When the room is dark, the app brightens the picture so you can see the baby.</dd></div><div><dt>Hear the baby</dt><dd>Sound comes with the picture. An alert tells you about noise, and also when the camera stops.</dd></div><div><dt>Look closer</dt><dd>Zoom with two fingers to see their face.</dd></div></dl>
+      <p class="note">* This isn’t infrared night vision. The result depends on the quality of the camera (a Mac’s sees less well in the dark), and it needs a little light. In full darkness, keep a small night light on.</p>
     </section>
 
     <section class="price">
@@ -76,7 +78,7 @@
       </div>
       <div>
         <h3>What you need</h3>
-        <ul><li>A Mac with an Apple chip (M1 or newer), turned on even when the iPhone films</li><li>An iPhone on the same Wi‑Fi</li><li>A power socket near the device that films</li><li>To watch away from home (optional): Tailscale on both devices</li></ul>
+        <ul><li>Two iPhones or iPads with iOS 18 or later</li><li>The same Wi‑Fi for both, not a guest network</li><li>A power socket near the device that films, with Peekamoon open</li></ul>
         <p>Peekamoon helps you see and hear. It doesn’t track breathing or health, and it doesn’t replace checking on your baby.</p>
       </div>
     </section>
