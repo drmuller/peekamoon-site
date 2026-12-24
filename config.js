@@ -1,4 +1,4 @@
-// Fill these in before putting the site online. Everything here is public.
+// The sign-up stays hidden until all five are filled in. Everything here is public.
 window.PEEKAMOON = {
   form: '', // The address your form service gives you, such as https://formspree.io/f/abcdwxyz
   service: '', // The name of that service

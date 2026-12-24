@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peekamoon : deux iPhone suffisent pour faire un babyphone</title>
-  <meta name="description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <meta name="description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison.">
   <meta property="og:title" content="Peekamoon : deux iPhone suffisent pour faire un babyphone">
-  <meta property="og:description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <meta property="og:description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison.">
   <meta name="theme-color" content="#181428">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-films="iphone" data-watches="iphone">
-  <p id="draft" hidden>Brouillon : à compléter dans config.js avant la mise en ligne.</p>
   <header>
     <a class="name" href="./"><img src="icon.svg" alt="" width="36" height="36">Peekamoon</a>
     <a class="lang" href="en/" hreflang="en" lang="en">English</a>
@@ -26,7 +25,7 @@
           <div class="swap" role="group" aria-label="Filme bébé"><span>Filme bébé</span><button type="button" data-side="films" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="films" data-device="mac" aria-pressed="false">Mac</button></div>
           <div class="swap" role="group" aria-label="Reste avec vous"><span>Reste avec vous</span><button type="button" data-side="watches" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button></div>
         </div>
-        <a class="button" href="#signup">Prévenez-moi</a>
+        <a class="button" href="#signup" data-signup hidden>Prévenez-moi</a>
         <p class="soon">Sortie prévue en mars 2027. 9,99 € une seule fois.</p>
       </div>
       <div class="stage">
@@ -84,7 +83,7 @@
       </div>
     </section>
 
-    <section class="signup" id="signup">
+    <section class="signup" id="signup" data-signup hidden>
       <div>
         <h2>Soyez prévenu de la sortie</h2>
         <p>Un e-mail à la sortie, et peut-être une question avant. Rien d’autre.</p>
@@ -105,8 +104,9 @@
   </main>
   <footer>
     <h2>Vos données</h2>
-    <p>Votre e-mail et votre réponse servent uniquement à vous parler de Peekamoon. Ils passent par notre service de formulaire, <span data-fill="service" data-missing="à compléter">à compléter</span>. Ils seront supprimés 6 mois après la sortie, ou dès que vous le demandez à <span data-fill="contact" data-missing="à compléter">à compléter</span>. Vous pouvez aussi vous adresser à la CNIL. Ce site n’utilise ni cookie ni outil de mesure.</p>
-    <p>Éditeur : <span data-fill="publisher" data-missing="à compléter">à compléter</span>. Hébergeur : <span data-fill="host" data-missing="à compléter">à compléter</span>.</p>
+    <p data-signup hidden>Votre e-mail et votre réponse servent uniquement à vous parler de Peekamoon. Ils passent par notre service de formulaire, <span data-fill="service" data-missing="à compléter">à compléter</span>. Ils seront supprimés 6 mois après la sortie, ou dès que vous le demandez à <span data-fill="contact" data-missing="à compléter">à compléter</span>. Vous pouvez aussi vous adresser à la CNIL.</p>
+    <p>Ce site n’utilise ni cookie ni outil de mesure.</p>
+    <p data-signup hidden>Éditeur : <span data-fill="publisher" data-missing="à compléter">à compléter</span>. Hébergeur : <span data-fill="host" data-missing="à compléter">à compléter</span>.</p>
   </footer>
   <script src="config.js"></script>
   <script src="site.js"></script>

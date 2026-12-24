@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peekamoon: two iPhones make a baby monitor</title>
-  <meta name="description" content="One device films the baby, the other stays with you: iPhone or Mac, in any mix. A private video baby monitor with no subscription and no account, on your home Wi-Fi. Leave your email to hear when it’s out.">
+  <meta name="description" content="One device films the baby, the other stays with you: iPhone or Mac, in any mix. A private video baby monitor with no subscription and no account, on your home Wi-Fi.">
   <meta property="og:title" content="Peekamoon: two iPhones make a baby monitor">
-  <meta property="og:description" content="One device films the baby, the other stays with you: iPhone or Mac, in any mix. A private video baby monitor with no subscription and no account, on your home Wi-Fi. Leave your email to hear when it’s out.">
+  <meta property="og:description" content="One device films the baby, the other stays with you: iPhone or Mac, in any mix. A private video baby monitor with no subscription and no account, on your home Wi-Fi.">
   <meta name="theme-color" content="#181428">
   <link rel="icon" href="../icon.svg">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body data-films="iphone" data-watches="iphone">
-  <p id="draft" hidden>Draft: fill in config.js before putting this online.</p>
   <header>
     <a class="name" href="./"><img src="../icon.svg" alt="" width="36" height="36">Peekamoon</a>
     <a class="lang" href="../" hreflang="fr" lang="fr">Français</a>
@@ -26,7 +25,7 @@
           <div class="swap" role="group" aria-label="Films the baby"><span>Films the baby</span><button type="button" data-side="films" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="films" data-device="mac" aria-pressed="false">Mac</button></div>
           <div class="swap" role="group" aria-label="Stays with you"><span>Stays with you</span><button type="button" data-side="watches" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button></div>
         </div>
-        <a class="button" href="#signup">Tell me when it’s out</a>
+        <a class="button" href="#signup" data-signup hidden>Tell me when it’s out</a>
         <p class="soon">Planned for March 2027. €9.99, paid once.</p>
       </div>
       <div class="stage">
@@ -84,7 +83,7 @@
       </div>
     </section>
 
-    <section class="signup" id="signup">
+    <section class="signup" id="signup" data-signup hidden>
       <div>
         <h2>Hear when it’s out</h2>
         <p>One email when it’s released, and maybe one question before that. Nothing else.</p>
@@ -105,8 +104,9 @@
   </main>
   <footer>
     <h2>Your data</h2>
-    <p>Your email and answer are used only to contact you about Peekamoon. They go through our form service, <span data-fill="service" data-missing="to be completed">to be completed</span>. They are deleted 6 months after release, or as soon as you ask at <span data-fill="contact" data-missing="to be completed">to be completed</span>. You can also complain to your data protection authority. This site uses no cookies and no analytics.</p>
-    <p>Publisher: <span data-fill="publisher" data-missing="to be completed">to be completed</span>. Host: <span data-fill="host" data-missing="to be completed">to be completed</span>.</p>
+    <p data-signup hidden>Your email and answer are used only to contact you about Peekamoon. They go through our form service, <span data-fill="service" data-missing="to be completed">to be completed</span>. They are deleted 6 months after release, or as soon as you ask at <span data-fill="contact" data-missing="to be completed">to be completed</span>. You can also complain to your data protection authority.</p>
+    <p>This site uses no cookies and no analytics.</p>
+    <p data-signup hidden>Publisher: <span data-fill="publisher" data-missing="to be completed">to be completed</span>. Host: <span data-fill="host" data-missing="to be completed">to be completed</span>.</p>
   </footer>
   <script src="../config.js"></script>
   <script src="../site.js"></script>

@@ -16,7 +16,8 @@ Then open http://localhost:4173.
 1. Create a form at a service that accepts sign-ups from a web page, such as Formspree. Choose one that suits EU
    privacy rules, and turn on its spam filter.
 2. Buy the web address and set up an email address on it.
-3. Fill in the five lines of `config.js`. The orange draft bar disappears once all five are there.
+3. Fill in the five lines of `config.js`. The sign-up form and button stay hidden until
+   all five are there.
 4. Read "Your data" at the bottom of both pages. Change it if it doesn't match what you will really do.
 5. Upload the content of this folder to a static host, such as Cloudflare Pages or Netlify.
 6. Sign up with your own email on both pages, and check that both arrive.
