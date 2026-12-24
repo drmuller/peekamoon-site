@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peekamoon : le babyphone vidéo pour Mac et iPhone</title>
+  <meta name="description" content="Transformez votre Mac en babyphone vidéo privé, sans abonnement. La vidéo reste sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <meta property="og:title" content="Peekamoon : le babyphone vidéo pour Mac et iPhone">
+  <meta property="og:description" content="Transformez votre Mac en babyphone vidéo privé, sans abonnement. La vidéo reste sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <meta name="theme-color" content="#181428">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="draft" hidden>Brouillon : à compléter dans config.js avant la mise en ligne.</p>
+  <header>
+    <a class="name" href="./"><img src="icon.svg" alt="" width="36" height="36">Peekamoon</a>
+    <a class="lang" href="en/" hreflang="en" lang="en">English</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Votre Mac devient un babyphone.</h1>
+        <p class="lead">Posez-le dans la chambre de bébé et regardez depuis votre iPhone. La vidéo reste chez vous, sur votre Wi-Fi.</p>
+        <a class="button" href="#signup">Prévenez-moi</a>
+        <p class="soon">Sortie prévue en mars 2027. 9,99 € une seule fois.</p>
+      </div>
+      <button id="moon" type="button" aria-label="Ouvrir ou fermer la lune" aria-pressed="true"><span class="eye"><img src="room.svg" alt="Dessin d’un bébé endormi dans son lit, la nuit" width="800" height="800"></span></button>
+    </section>
+
+    <section class="home">
+      <h2>La vidéo ne sort pas de la maison</h2>
+      <img src="home.svg" alt="Dessin d’une maison : un Mac dans une pièce, un iPhone dans l’autre, reliés par le Wi-Fi" width="900" height="560">
+      <div>
+        <ol><li><h3>Posez le Mac</h3><p>Tournez sa caméra vers le lit et branchez-le.</p></li><li><h3>Allumez la caméra</h3><p>La lune s’ouvre quand l’image est en direct.</p></li><li><h3>Regardez sur l’iPhone</h3><p>Dans Safari, avec votre mot de passe.</p></li></ol>
+        <p class="promise">Pas de compte à créer et pas de cloud. Rien n’est enregistré.</p>
+      </div>
+    </section>
+
+    <section class="night">
+      <h2>Ce qu’il fait la nuit</h2>
+      <dl><div><dt>Voir dans une pièce sombre</dt><dd>La vision de nuit éclaircit l’image. Dans le noir complet, gardez une petite veilleuse.</dd></div><div><dt>Entendre bébé</dt><dd>Le son arrive avec l’image. Une alerte signale le bruit tant que la page est ouverte sur l’iPhone.</dd></div><div><dt>Voir de plus près</dt><dd>Zoomez avec deux doigts pour regarder son visage.</dd></div></dl>
+    </section>
+
+    <section class="price">
+      <div>
+        <h2>Vous payez une fois</h2>
+        <p class="amount">9,99 €</p>
+        <p>Pas d’abonnement. C’est le prix prévu, et rien ne vous sera demandé maintenant.</p>
+      </div>
+      <div>
+        <h3>Ce qu’il vous faut</h3>
+        <ul><li>Un Mac avec une puce Apple (M1 ou plus récent)</li><li>Un iPhone sur le même Wi-Fi</li><li>Une prise près du Mac</li></ul>
+        <p>Peekamoon aide à voir et entendre. Il ne surveille ni la respiration ni la santé, et ne remplace pas votre présence.</p>
+      </div>
+    </section>
+
+    <section class="signup" id="signup">
+      <div>
+        <h2>Soyez prévenu de la sortie</h2>
+        <p>Un e-mail à la sortie, et peut-être une question avant. Rien d’autre.</p>
+      </div>
+      <form id="form" method="post" novalidate data-sending="Envoi…" data-done="C’est noté. Vous recevrez un e-mail à la sortie." data-bad="Vérifiez votre adresse e-mail, par exemple nom@exemple.fr." data-fail="L’inscription n’a pas fonctionné. Vérifiez votre connexion et réessayez." data-draft="Brouillon : l’inscription n’est pas encore branchée. Rien n’a été envoyé.">
+        <label for="email">Votre e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="status">
+        <fieldset>
+          <legend>À 9,99 €, l’achèteriez-vous ? (facultatif)</legend>
+          <label><input type="radio" name="would_buy" value="yes">Oui</label><label><input type="radio" name="would_buy" value="maybe">Peut-être</label><label><input type="radio" name="would_buy" value="no">Non</label>
+        </fieldset>
+        <input type="hidden" name="language" value="fr">
+        <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button" type="submit">Prévenez-moi</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <h2>Vos données</h2>
+    <p>Votre e-mail et votre réponse servent uniquement à vous parler de Peekamoon. Ils passent par notre service de formulaire, <span data-fill="service" data-missing="à compléter">à compléter</span>. Ils seront supprimés 6 mois après la sortie, ou dès que vous le demandez à <span data-fill="contact" data-missing="à compléter">à compléter</span>. Vous pouvez aussi vous adresser à la CNIL. Ce site n’utilise ni cookie ni outil de mesure.</p>
+    <p>Éditeur : <span data-fill="publisher" data-missing="à compléter">à compléter</span>. Hébergeur : <span data-fill="host" data-missing="à compléter">à compléter</span>.</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
