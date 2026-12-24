@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peekamoon : le babyphone vidéo pour Mac et iPhone</title>
-  <meta name="description" content="Transformez votre Mac en babyphone vidéo privé, sans abonnement. La vidéo reste sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
-  <meta property="og:title" content="Peekamoon : le babyphone vidéo pour Mac et iPhone">
-  <meta property="og:description" content="Transformez votre Mac en babyphone vidéo privé, sans abonnement. La vidéo reste sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <title>Peekamoon : votre Mac ou votre iPhone devient un babyphone</title>
+  <meta name="description" content="Votre Mac ou votre iPhone filme bébé, l’autre reste avec vous. Un babyphone vidéo privé, sans abonnement, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
+  <meta property="og:title" content="Peekamoon : votre Mac ou votre iPhone devient un babyphone">
+  <meta property="og:description" content="Votre Mac ou votre iPhone filme bébé, l’autre reste avec vous. Un babyphone vidéo privé, sans abonnement, sur le Wi-Fi de la maison. Laissez votre e-mail pour être prévenu de la sortie.">
   <meta name="theme-color" content="#181428">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-films="mac">
   <p id="draft" hidden>Brouillon : à compléter dans config.js avant la mise en ligne.</p>
   <header>
     <a class="name" href="./"><img src="icon.svg" alt="" width="36" height="36">Peekamoon</a>
@@ -20,26 +20,52 @@
   <main>
     <section class="hero">
       <div>
-        <h1>Votre Mac devient un babyphone.</h1>
-        <p class="lead">Posez-le dans la chambre de bébé et regardez depuis votre iPhone. La vidéo reste chez vous, sur votre Wi-Fi.</p>
+        <h1>Votre Mac ou votre iPhone devient le babyphone.</h1>
+        <p class="lead">L’un filme bébé, l’autre reste avec vous. Sur le Wi‑Fi de la maison, sans passer par Internet.</p>
+        <div class="swap" role="group" aria-label="Qui filme ?">
+          <span>Qui filme ?</span>
+          <button type="button" data-films="mac" aria-pressed="true">Le Mac</button><button type="button" data-films="iphone" aria-pressed="false">L’iPhone</button>
+        </div>
         <a class="button" href="#signup">Prévenez-moi</a>
         <p class="soon">Sortie prévue en mars 2027. 9,99 € une seule fois.</p>
       </div>
-      <button id="moon" type="button" aria-label="Ouvrir ou fermer la lune" aria-pressed="true"><span class="eye"><img src="room.svg" alt="Dessin d’un bébé endormi dans son lit, la nuit" width="800" height="800"></span></button>
+      <div class="stage">
+        <button id="moon" type="button" aria-label="Ouvrir ou fermer la lune" aria-pressed="true"><span class="eye"><img src="room.svg" alt="Dessin d’un bébé endormi dans son lit, la nuit" width="800" height="800"></span></button>
+        <p class="device mac"><span class="case"><span class="screen"><img class="films" src="icon.svg" alt=""><img class="watches" src="room.svg" alt=""></span></span><span class="base"></span><b>Mac</b> <span class="role"><span class="films">Filme bébé</span><span class="watches">Avec vous</span></span></p>
+        <p class="device iphone"><span class="case"><span class="screen"><img class="films" src="icon.svg" alt=""><img class="watches" src="room.svg" alt=""></span></span><b>iPhone</b> <span class="role"><span class="films">Filme bébé</span><span class="watches">Avec vous</span></span></p>
+      </div>
     </section>
 
     <section class="home">
-      <h2>La vidéo ne sort pas de la maison</h2>
-      <img src="home.svg" alt="Dessin d’une maison : un Mac dans une pièce, un iPhone dans l’autre, reliés par le Wi-Fi" width="900" height="560">
-      <div>
-        <ol><li><h3>Posez le Mac</h3><p>Tournez sa caméra vers le lit et branchez-le.</p></li><li><h3>Allumez la caméra</h3><p>La lune s’ouvre quand l’image est en direct.</p></li><li><h3>Regardez sur l’iPhone</h3><p>Dans Safari, avec votre mot de passe.</p></li></ol>
-        <p class="promise">Pas de compte à créer et pas de cloud. Rien n’est enregistré.</p>
+      <div class="top">
+        <h2>Posez l’un, gardez l’autre</h2>
+        <div class="swap" role="group" aria-label="Qui filme ?">
+          <span>Qui filme ?</span>
+          <button type="button" data-films="mac" aria-pressed="true">Le Mac</button><button type="button" data-films="iphone" aria-pressed="false">L’iPhone</button>
+        </div>
       </div>
+      <img class="when-mac" src="home-mac.svg" alt="Dessin d’une maison : le Mac filme dans la chambre, l’iPhone montre bébé dans une autre pièce" width="1000" height="600">
+      <img class="when-iphone" src="home-iphone.svg" alt="Dessin d’une maison : l’iPhone filme dans la chambre, le Mac montre bébé dans une autre pièce" width="1000" height="600">
+      <div>
+        <ol class="when-mac"><li><h3>Posez le Mac près du lit</h3><p>Tournez sa caméra vers bébé et branchez-le.</p></li><li><h3>Allumez la caméra</h3><p>La lune s’ouvre quand l’image est en direct.</p></li><li><h3>Gardez l’iPhone avec vous</h3><p>Regardez et écoutez dans Safari, avec votre mot de passe.</p></li></ol>
+        <ol class="when-iphone"><li><h3>Posez l’iPhone près du lit</h3><p>Branchez-le et ouvrez la page Peekamoon dans Safari.</p></li><li><h3>Choisissez l’iPhone comme caméra</h3><p>C’est dans le menu. Son écran peut devenir noir pendant qu’il filme.</p></li><li><h3>Gardez le Mac avec vous</h3><p>L’image et le son arrivent dans la fenêtre du Mac.</p></li></ol>
+        <p class="promise">Dans les deux sens, l’image va directement d’un appareil à l’autre.</p>
+      </div>
+    </section>
+
+    <section class="secure">
+      <h2>La vidéo reste entre vos appareils</h2>
+      <div class="ways">
+        <div><img src="secure-home.svg" alt="Dessin : le Mac et l’iPhone sont reliés à l’intérieur de la maison, et Internet reste dehors, barré" width="560" height="300"><h3>À la maison, pas d’Internet</h3><p>L’image passe par votre Wi‑Fi, d’un appareil à l’autre. Elle ne quitte pas la maison et ne passe par aucun cloud.</p></div>
+        <div><img src="secure-away.svg" alt="Dessin : un tunnel fermé par un cadenas relie le Mac de la maison à l’iPhone au loin, sous Internet" width="560" height="300"><h3>Ailleurs, par un tunnel chiffré</h3><p>Seulement si vous l’activez. L’image traverse Internet chiffrée de bout en bout avec Tailscale, une app à installer sur les deux appareils. Eux seuls peuvent la lire.</p></div>
+      </div>
+      <ul><li>Un mot de passe que vous choisissez, bloqué après cinq erreurs</li><li>Une vidéo toujours chiffrée, même sur votre Wi‑Fi</li><li>Aucun enregistrement, et aucun compte Peekamoon</li></ul>
     </section>
 
     <section class="night">
       <h2>Ce qu’il fait la nuit</h2>
-      <dl><div><dt>Voir dans une pièce sombre</dt><dd>La vision de nuit éclaircit l’image. Dans le noir complet, gardez une petite veilleuse.</dd></div><div><dt>Entendre bébé</dt><dd>Le son arrive avec l’image. Une alerte signale le bruit tant que la page est ouverte sur l’iPhone.</dd></div><div><dt>Voir de plus près</dt><dd>Zoomez avec deux doigts pour regarder son visage.</dd></div></dl>
+      <dl><div><dt>Voir dans le noir*</dt><dd>Quand la chambre est sombre, l’app éclaircit l’image pour que vous voyiez bébé.</dd></div><div><dt>Entendre bébé</dt><dd>Le son arrive avec l’image. Si vous regardez sur l’iPhone, une alerte signale le bruit tant que la page est ouverte.</dd></div><div><dt>Voir de plus près</dt><dd>Zoomez avec deux doigts pour regarder son visage.</dd></div></dl>
+      <p class="note">* Ce n’est pas une vision nocturne infrarouge. Le résultat dépend de la qualité de la caméra, surtout celle du Mac, et il faut un peu de lumière. Dans le noir complet, gardez une petite veilleuse.</p>
     </section>
 
     <section class="price">
@@ -50,7 +76,7 @@
       </div>
       <div>
         <h3>Ce qu’il vous faut</h3>
-        <ul><li>Un Mac avec une puce Apple (M1 ou plus récent)</li><li>Un iPhone sur le même Wi-Fi</li><li>Une prise près du Mac</li></ul>
+        <ul><li>Un Mac avec une puce Apple (M1 ou plus récent), allumé même quand l’iPhone filme</li><li>Un iPhone sur le même Wi‑Fi</li><li>Une prise près de l’appareil qui filme</li><li>Pour regarder hors de chez vous (facultatif) : Tailscale sur les deux appareils</li></ul>
         <p>Peekamoon aide à voir et entendre. Il ne surveille ni la respiration ni la santé, et ne remplace pas votre présence.</p>
       </div>
     </section>

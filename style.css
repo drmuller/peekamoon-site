@@ -19,7 +19,7 @@ body {
 }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
 h1, h2 { font-weight: 800; line-height: 1.06; letter-spacing: -.015em; text-wrap: balance; }
-h1 { font-size: clamp(42px, 6.4vw, 84px); }
+h1 { font-size: clamp(38px, 5vw, 68px); }
 h2 { font-size: clamp(32px, 4.4vw, 56px); }
 h3, dt { font-size: 22px; font-weight: 700; line-height: 1.25; }
 ol, ul { list-style: none; }
@@ -46,7 +46,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 
 /* The crescent is what the round window leaves uncovered. Opening the window reveals the room. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding-block: 24px clamp(56px, 8vw, 112px); }
-.hero .lead { max-width: 30ch; margin: 24px 0 32px; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; }
+.hero .lead { max-width: 32ch; margin: 22px 0 28px; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; }
 .soon { margin-top: 18px; color: var(--haze); }
 #moon {
   position: relative; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
@@ -58,13 +58,53 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 #moon[aria-pressed="true"] img { clip-path: circle(72%); animation: open 1.5s .7s cubic-bezier(.65, 0, .25, 1) backwards; }
 @keyframes open { from { clip-path: circle(0); } }
 
+/* Two devices share one drawing each. The page's data-films says which one is the camera. */
+.stage { position: relative; padding-bottom: 13%; }
+.device { position: absolute; bottom: 0; text-align: center; line-height: 1.25; }
+.device b { font-size: 19px; }
+.mac { left: -2%; width: 50%; }
+.iphone { right: 6%; width: 25%; }
+.case { display: block; background: #d9d4e2; box-shadow: 0 18px 40px rgb(10 6 24 / .5); }
+.mac .case { width: 86%; margin: auto; padding: 2.2%; border-radius: 14px 14px 4px 4px; }
+.base { display: block; height: 11px; margin-bottom: 12px; border-radius: 3px 3px 12px 12px; background: #b9b2c8; }
+.iphone .case { width: 76%; margin: 0 auto 12px; padding: 5%; border-radius: 26px; }
+.screen { position: relative; display: block; overflow: hidden; background: #211c33; }
+.mac .screen { aspect-ratio: 16 / 10; border-radius: 8px; }
+.iphone .screen { aspect-ratio: 9 / 18.5; border-radius: 20px; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform .6s cubic-bezier(.65, 0, .25, 1); }
+.screen .films { object-fit: contain; }
+.screen .watches { object-position: 60% 66%; }
+.mac .screen .watches { transform: scale(1.15); transform-origin: 55% 60%; }
+.role { display: grid; justify-content: center; font-size: 16px; white-space: nowrap; }
+.role span { grid-area: 1 / 1; transition: opacity .4s ease; }
+.role .films { color: var(--moon); }
+[data-films="mac"] .mac .watches, [data-films="iphone"] .iphone .watches,
+[data-films="mac"] .iphone .films, [data-films="iphone"] .mac .films { opacity: 0; visibility: hidden; }
+[data-films="mac"] .when-iphone, [data-films="iphone"] .when-mac { display: none; }
+
+.swap { display: inline-flex; flex-wrap: wrap; align-items: center; padding: 5px; border-radius: 32px; background: var(--dusk); }
+.hero .swap { margin: 0 0 24px; }
+.hero .button { display: flex; width: fit-content; }
+.swap span { padding: 0 12px 0 16px; color: var(--haze); font-weight: 600; }
+.swap button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: none; color: var(--linen); font: inherit; font-weight: 700; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.swap button[aria-pressed="true"] { background: var(--linen); color: var(--night); }
+
 .home { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 6vw; align-items: center; padding-block: clamp(56px, 8vw, 112px); background: #241d3a; }
-.home h2 { grid-column: 1 / -1; max-width: 16ch; }
+.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; }
+.home .swap { background: var(--night); }
 .home ol { display: grid; gap: 26px; }
 .home li p, dd { margin-top: 4px; color: var(--haze); }
 .promise { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--dusk); font-size: 20px; font-weight: 600; color: var(--moon); }
 
-.night { padding-block: clamp(56px, 8vw, 112px); }
+.secure { padding-block: clamp(56px, 8vw, 112px); }
+.ways { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 6vw; margin-top: 40px; }
+.ways img { width: 100%; max-width: 520px; margin-bottom: 20px; }
+.ways p { max-width: 48ch; margin-top: 6px; color: var(--haze); }
+.secure ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 5vw; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--dusk); list-style: none; font-weight: 600; }
+.secure li { padding-left: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238be0a4' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 13 5 5L20 6'/%3E%3C/svg%3E") 0 .2em / 22px no-repeat; }
+
+.night { padding-block: clamp(56px, 8vw, 112px); background: #241d3a; }
+.note { max-width: 75ch; margin-top: 36px; color: var(--haze); font-size: 16px; }
 dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 5vw; margin-top: 40px; }
 
 .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 6vw; align-items: end; padding-block: clamp(56px, 8vw, 104px); background: var(--moon); color: var(--night); }
@@ -91,12 +131,16 @@ footer h2 { font-size: 20px; letter-spacing: 0; color: var(--linen); }
 footer p { max-width: 80ch; margin-top: 12px; }
 
 @media (max-width: 820px) {
-  .hero, .home, .price, .signup, dl { grid-template-columns: minmax(0, 1fr); }
+  .hero, .home, .price, .signup, .ways, .secure ul, dl { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 40px; padding-top: 8px; }
-  #moon { max-width: 440px; margin-inline: auto; }
+  .stage { width: 100%; max-width: 480px; margin-inline: auto; padding-bottom: 20%; }
+  .iphone { right: 0; width: 29%; }
+  .swap span { width: 100%; padding: 6px 14px; }
+  .swap { display: flex; border-radius: 26px; }
+  .swap button { flex: 1; }
   .price { align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, #moon[aria-pressed="true"] img { transition: none; animation: none; }
+  .swap button, .screen img, .role span, *, #moon[aria-pressed="true"] img { transition: none; animation: none; }
 }
