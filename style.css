@@ -46,6 +46,8 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 
 /* The crescent is what the round window leaves uncovered. Opening the window reveals the room. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding-block: 24px clamp(56px, 8vw, 112px); }
+.untyped { color: transparent; }
+.typing .typed::after { content: ""; position: absolute; width: 4px; height: 1em; margin-left: 3px; border-radius: 2px; background: var(--moon); }
 .hero .lead { max-width: 32ch; margin: 22px 0 28px; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; }
 .soon { margin-top: 18px; color: var(--haze); }
 #moon {
