@@ -82,12 +82,15 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 [data-films="mac"] .iphone .films, [data-films="iphone"] .mac .films { opacity: 0; visibility: hidden; }
 [data-films="mac"] .when-iphone, [data-films="iphone"] .when-mac { display: none; }
 
-.swap { display: inline-flex; flex-wrap: wrap; align-items: center; padding: 5px; border-radius: 32px; background: var(--dusk); }
+.swap { isolation: isolate; display: inline-flex; flex-wrap: wrap; align-items: center; padding: 5px; border-radius: 32px; background: var(--dusk); }
 .hero .swap { margin: 0 0 24px; }
 .hero .button { display: flex; width: fit-content; }
 .swap span { padding: 0 12px 0 16px; color: var(--haze); font-weight: 600; }
-.swap button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: none; color: var(--linen); font: inherit; font-weight: 700; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
-.swap button[aria-pressed="true"] { background: var(--linen); color: var(--night); }
+.swap button { position: relative; width: 7.4em; min-height: 46px; padding: 0; border: 0; border-radius: 23px; background: none; color: var(--linen); font: inherit; font-weight: 700; cursor: pointer; transition: color .3s ease; }
+.swap button[aria-pressed="true"] { color: var(--night); }
+/* The light pill belongs to the first button and slides under the second. Both buttons have the same width. */
+.swap button[data-films="mac"]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--linen); transition: transform .38s cubic-bezier(.3, 1.25, .5, 1); }
+[data-films="iphone"] .swap button[data-films="mac"]::before { transform: translateX(100%); }
 
 .home { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 6vw; align-items: center; padding-block: clamp(56px, 8vw, 112px); background: #241d3a; }
 .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; }
@@ -137,10 +140,10 @@ footer p { max-width: 80ch; margin-top: 12px; }
   .iphone { right: 0; width: 29%; }
   .swap span { width: 100%; padding: 6px 14px; }
   .swap { display: flex; border-radius: 26px; }
-  .swap button { flex: 1; }
+  .swap button { flex: 1 1 40%; }
   .price { align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .swap button, .screen img, .role span, *, #moon[aria-pressed="true"] img { transition: none; animation: none; }
+  .swap button, .swap button::before, .screen img, .role span, *, #moon[aria-pressed="true"] img { transition: none; animation: none; }
 }
