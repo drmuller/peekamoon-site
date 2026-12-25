@@ -116,6 +116,7 @@ dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 
 .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 6vw; align-items: end; padding-block: clamp(56px, 8vw, 104px); background: var(--moon); color: var(--night); }
 .amount { margin: 12px 0 14px; font-size: clamp(88px, 13vw, 176px); font-weight: 800; line-height: .95; letter-spacing: -.04em; white-space: nowrap; }
 .price div > p:not(.amount) { max-width: 44ch; }
+.amount ~ p + p { margin-top: 12px; }
 .price ul { margin: 12px 0 28px; }
 .price li { padding: 12px 0; border-bottom: 1px solid rgb(24 20 40 / .25); }
 
