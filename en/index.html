@@ -45,13 +45,33 @@
           <div class="swap" role="group" aria-label="Stays with you"><span>Stays with you</span><button type="button" data-side="watches" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button></div>
         </div>
       </div>
-      <img class="films-iphone watches-iphone" src="../home-iphone.svg" alt="Drawing of a house: an iPhone films in the bedroom, and another shows the baby in the living room" width="1000" height="600">
-      <img class="films-iphone watches-mac" src="../home-iphone-mac.svg" alt="Drawing of a house: an iPhone films in the bedroom, and a Mac shows the baby in the living room" width="1000" height="600">
-      <img class="films-mac watches-iphone" src="../home-mac.svg" alt="Drawing of a house: a Mac films in the bedroom, and an iPhone shows the baby in the living room" width="1000" height="600">
-      <img class="films-mac watches-mac" src="../home-mac-mac.svg" alt="Drawing of a house: a Mac films in the bedroom, and another shows the baby in the living room" width="1000" height="600">
+      <div class="houses">
+        <img class="films-iphone watches-iphone" src="../home-iphone.svg" alt="Drawing of a house: an iPhone films in the bedroom, and another shows the baby in the living room" width="1000" height="600">
+        <img class="films-iphone watches-mac" src="../home-iphone-mac.svg" alt="Drawing of a house: an iPhone films in the bedroom, and a Mac shows the baby in the living room" width="1000" height="600">
+        <img class="films-mac watches-iphone" src="../home-mac.svg" alt="Drawing of a house: a Mac films in the bedroom, and an iPhone shows the baby in the living room" width="1000" height="600">
+        <img class="films-mac watches-mac" src="../home-mac-mac.svg" alt="Drawing of a house: a Mac films in the bedroom, and another shows the baby in the living room" width="1000" height="600">
+      </div>
       <div>
         <ol><li><h3 class="films-iphone">Put an iPhone near the crib</h3><p class="films-iphone">An old one is fine if it has iOS 18 (iPhone XR, XS or newer). Plug it in.</p><h3 class="films-mac">Put a Mac near the crib</h3><p class="films-mac">Plug it in and leave it open.</p></li><li><h3>Pair the two</h3><p>Scan the code it shows, just once. There is no password to remember.</p></li><li><h3>Keep the other with you</h3><p>You see and hear the baby, with an alert when there’s noise.</p></li></ol>
         <p class="promise">The picture goes straight from one device to the other.</p>
+      </div>
+    </section>
+
+    <section class="stand">
+      <div>
+        <h2>An iPhone Duo stands by itself</h2>
+        <p>Fold it halfway and put it on your bedside table. The baby is above, the time and the buttons are below.</p>
+        <p>If there is noise, the alert comes down from the top of the screen. The baby stays in view.</p>
+        <div class="tries" hidden><button class="button" type="button" id="noise" data-off="Make some noise" data-on="Stop the alarm">Make some noise</button><button class="button quiet" type="button" id="fold" data-off="Fold it" data-on="Unfold it">Fold it</button></div>
+      </div>
+      <div class="bedside" role="img" aria-label="Drawing: an iPhone Duo folded halfway stands on a bedside table. It shows the baby above, and the time and buttons below">
+        <div class="duo" id="duo" data-open="true">
+          <span class="table"></span><span class="cast"></span><span class="shine"></span>
+          <div class="halves">
+            <div class="half foot"><div class="face"><div class="glass"><b class="clock">21:42</b><span class="bars"></span><span class="knobs"><i><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="line" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 11 4a6.8 6.8 0 0 0 9 10.5Z"/></svg></i><i><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 7l1.5-2h5L16 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm4 2.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 5-2 6-2 8h16c0-2-2-3-2-8a6 6 0 0 0-6-6ZM10 19h4a2 2 0 0 1-4 0Z"/></svg></i></span></div></div><span class="rim"></span></div>
+            <div class="half lid"><div class="face"><div class="glass"><img class="crescent" src="../icon.svg" alt=""><img class="room" src="../room.svg" alt=""><span class="alert"><span>There is noise</span><em>Stop the alarm</em></span></div></div><div class="face cover"><img src="../icon.svg" alt=""></div><span class="rim"></span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -66,7 +86,7 @@
 
     <section class="night">
       <h2>What it does at night</h2>
-      <dl><div><dt>See in the dark*</dt><dd>When the room is dark, the app brightens the picture so you can see the baby.</dd></div><div><dt>Hear the baby</dt><dd>Sound comes with the picture. An alert tells you about noise, and also when the camera stops.</dd></div><div><dt>Look closer</dt><dd>Zoom with two fingers to see their face.</dd></div></dl>
+      <dl><div><div class="view dark" aria-hidden="true"><img src="../room.svg" alt=""><img class="clear" src="../room.svg" alt=""><span class="edge"></span></div><dt>See in the dark*</dt><dd>When the room is dark, the app brightens the picture so you can see the baby.</dd></div><div><div class="view sound" aria-hidden="true"><span class="bars"></span></div><dt>Hear the baby</dt><dd>Sound comes with the picture. An alert tells you about noise, and also when the camera stops.</dd></div><div><div class="view closer" aria-hidden="true"><img src="../room.svg" alt=""></div><dt>Look closer</dt><dd>Zoom with two fingers to see their face.</dd></div></dl>
       <p class="note">* This isn’t infrared night vision. The result depends on the quality of the camera (a Mac’s sees less well in the dark), and it needs a little light. In full darkness, keep a small night light on.</p>
     </section>
 

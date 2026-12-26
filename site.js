@@ -92,6 +92,119 @@ for (const swap of swaps) {
   });
 }
 
+// Some things wait until they are in view, and move only once.
+const movesLess = matchMedia('(prefers-reduced-motion: reduce)');
+function whenSeen(element, action, share = 0.5) {
+  const watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watcher.disconnect();
+    action(element);
+  }, { threshold: share });
+  watcher.observe(element);
+}
+if (!movesLess.matches) {
+  document.body.classList.add('waits');
+  for (const part of document.querySelectorAll('.home ol, .secure ul, .view')) {
+    whenSeen(part, () => part.classList.add('seen'), 0.6);
+  }
+  // A second look: the picture starts again when the mouse comes back, or on a tap.
+  for (const view of document.querySelectorAll('.view:not(.sound)')) {
+    const replay = () => {
+      view.classList.remove('seen');
+      view.getBoundingClientRect(); // Applies the start before the movement begins again.
+      view.classList.add('seen');
+    };
+    view.addEventListener('click', replay);
+  }
+}
+
+// Sound bars, as in the app: the newest sound comes in on the right, five times a second, and only while someone can see it.
+function soundBars(place, count, isLoud) {
+  const bars = Array.from({ length: count }, () => place.appendChild(document.createElement('i')));
+  let levels = bars.map((_, at) => ({ level: 0.13 + 0.07 * Math.sin(at / 2.1), loud: false }));
+  let tick = 0;
+  let timer = 0;
+  const show = () => bars.forEach((bar, at) => {
+    bar.style.transform = `scaleY(${levels[at].level})`;
+    bar.classList.toggle('loud', levels[at].loud);
+  });
+  const step = () => {
+    tick += 1;
+    const loud = isLoud(tick);
+    const level = loud ? 0.72 + 0.28 * Math.random() : 0.13 + 0.06 * Math.sin(tick / 2.1) + 0.05 * Math.random();
+    levels = [...levels.slice(1), { level, loud }];
+    show();
+  };
+  show();
+  if (movesLess.matches) return;
+  new IntersectionObserver(([entry]) => {
+    clearInterval(timer);
+    if (entry.isIntersecting) timer = setInterval(step, 200);
+  }).observe(place.closest('.duo, .view')); // Safari never sees what is inside a drawing in 3D.
+}
+
+const duo = document.getElementById('duo');
+const noise = document.getElementById('noise');
+const fold = document.getElementById('fold');
+const clock = duo.querySelector('.clock');
+let isLoud = false;
+let quiet = 0;
+
+const showTime = () => { clock.textContent = new Date().toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit', hour12: false }); };
+showTime();
+setInterval(showTime, 5_000);
+
+function setNoise(on) {
+  clearTimeout(quiet);
+  isLoud = on;
+  duo.dataset.noise = String(on);
+  noise.textContent = on ? noise.dataset.on : noise.dataset.off;
+  // The noise stops by itself after a while, as a baby does on a good night.
+  if (on) quiet = setTimeout(() => setNoise(false), 6_000);
+}
+function setOpen(open) {
+  if (!open) setNoise(false);
+  duo.dataset.open = String(open);
+  fold.textContent = open ? fold.dataset.off : fold.dataset.on;
+}
+const isOpen = () => duo.dataset.open === 'true';
+
+soundBars(duo.querySelector('.bars'), 30, () => isLoud);
+soundBars(document.querySelector('.sound .bars'), 26, (tick) => tick % 45 > 30 && tick % 45 < 41);
+document.querySelector('.tries').hidden = false;
+let demo = 0; // The first noise comes by itself, unless someone has touched something.
+noise.addEventListener('click', () => {
+  clearTimeout(demo);
+  if (isOpen()) return setNoise(!isLoud);
+  setOpen(true);
+  demo = setTimeout(() => setNoise(true), 1_900);
+});
+fold.addEventListener('click', () => {
+  clearTimeout(demo);
+  setOpen(!isOpen());
+});
+duo.addEventListener('click', (event) => {
+  clearTimeout(demo);
+  if (event.target.closest('.alert')) setNoise(false);
+  else setOpen(!isOpen());
+});
+if (!movesLess.matches) {
+  setOpen(false);
+  whenSeen(duo, () => {
+    setOpen(true);
+    demo = setTimeout(() => setNoise(true), 4_200);
+  });
+  // It turns a little towards the mouse.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const halves = duo.querySelector('.halves');
+    duo.addEventListener('pointermove', (event) => {
+      const { left, width } = duo.getBoundingClientRect();
+      halves.style.setProperty('--turn', `${(((event.clientX - left) / width - 0.5) * -7).toFixed(2)}deg`);
+    });
+    duo.addEventListener('pointerleave', () => halves.style.removeProperty('--turn'));
+  }
+}
+
 const form = document.getElementById('form');
 const status = document.getElementById('status');
 const email = document.getElementById('email');
