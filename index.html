@@ -14,13 +14,14 @@
 <body data-films="iphone" data-watches="iphone">
   <header>
     <a class="name" href="./"><img src="icon.svg" alt="" width="36" height="36">Peekamoon</a>
+    <nav aria-label="Dans cette page"><a href="#night">La nuit</a><a href="#privacy">Vie privée</a><a href="#price">Prix</a></nav>
     <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   </header>
   <main>
     <section class="hero">
       <div>
         <h1 id="punch" data-iphone-iphone="Deux iPhone suffisent pour faire un babyphone." data-iphone-mac="Un iPhone et un Mac suffisent pour faire un babyphone." data-mac-iphone="Un Mac et un iPhone suffisent pour faire un babyphone." data-mac-mac="Deux Mac suffisent pour faire un babyphone.">Deux iPhone suffisent pour faire un babyphone.</h1>
-        <p class="lead">L’un filme bébé, l’autre reste avec vous. Un Mac marche aussi, d’un côté comme de l’autre. Sur le Wi‑Fi de la maison, sans passer par Internet.</p>
+        <p class="lead">L’un filme bébé, l’autre reste avec vous. Un iPad ou un Mac marche aussi. Tout se passe sur le Wi‑Fi de la maison, sans Internet.</p>
         <div class="mix">
           <div class="swap" role="group" aria-label="Filme bébé"><span>Filme bébé</span><button type="button" data-side="films" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="films" data-device="mac" aria-pressed="false">Mac</button></div>
           <div class="swap" role="group" aria-label="Reste avec vous"><span>Reste avec vous</span><button type="button" data-side="watches" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button></div>
@@ -38,13 +39,7 @@
     </section>
 
     <section class="home">
-      <div class="top">
-        <h2>Posez l’un, gardez l’autre</h2>
-        <div class="mix">
-          <div class="swap" role="group" aria-label="Filme bébé"><span>Filme bébé</span><button type="button" data-side="films" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="films" data-device="mac" aria-pressed="false">Mac</button></div>
-          <div class="swap" role="group" aria-label="Reste avec vous"><span>Reste avec vous</span><button type="button" data-side="watches" data-device="iphone" aria-pressed="true">iPhone</button><button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button></div>
-        </div>
-      </div>
+      <h2>Posez l’un, gardez l’autre</h2>
       <div class="houses">
         <img class="films-iphone watches-iphone" src="home-iphone.svg" alt="Dessin d’une maison : un iPhone filme dans la chambre, un autre montre bébé dans le salon" width="1000" height="600">
         <img class="films-iphone watches-mac" src="home-iphone-mac.svg" alt="Dessin d’une maison : un iPhone filme dans la chambre, un Mac montre bébé dans le salon" width="1000" height="600">
@@ -52,45 +47,54 @@
         <img class="films-mac watches-mac" src="home-mac-mac.svg" alt="Dessin d’une maison : un Mac filme dans la chambre, un autre montre bébé dans le salon" width="1000" height="600">
       </div>
       <div>
-        <ol><li><h3 class="films-iphone">Posez un iPhone près du lit</h3><p class="films-iphone">Un ancien convient, s’il a iOS 18 (iPhone XR, XS ou plus récent). Branchez-le.</p><h3 class="films-mac">Posez un Mac près du lit</h3><p class="films-mac">Branchez-le et laissez-le ouvert.</p></li><li><h3>Associez les deux</h3><p>Scannez le code affiché, une seule fois. Il n’y a pas de mot de passe à retenir.</p></li><li><h3>Gardez l’autre avec vous</h3><p>Vous voyez et entendez bébé, avec une alerte en cas de bruit.</p></li></ol>
+        <ol><li><h3 class="films-iphone">Posez un iPhone près du lit</h3><p class="films-iphone">Un ancien convient, s’il a iOS 18 (iPhone XR, XS ou plus récent). Branchez-le.</p><h3 class="films-mac">Posez un Mac près du lit</h3><p class="films-mac">Branchez-le et laissez-le ouvert.</p></li><li><h3>Associez les deux</h3><p>Scannez le code affiché, une seule fois. Il n’y a pas de mot de passe à retenir.</p></li><li><h3>Gardez l’autre avec vous</h3><p>Vous voyez et entendez bébé, avec une alerte s’il pleure.</p></li></ol>
         <p class="promise">L’image va directement d’un appareil à l’autre.</p>
       </div>
+    </section>
+
+    <section class="night" id="night">
+      <h2>Ce qu’il fait la nuit</h2>
+      <dl>
+        <div class="wide"><div class="view sound" aria-hidden="true"><span class="bars"></span><span class="pill">Bébé pleure</span></div><dt>Vous entendez bébé pleurer</dt><dd>L’app reconnaît les pleurs et vous les fait entendre en direct, même si le son est coupé.</dd></div>
+        <div class="wide"><div class="view nights" aria-hidden="true"><span class="hours"></span><span class="key"><i>Calme</i><i>Agité</i><i>Semble réveillé</i></span></div><dt>Vous revoyez la nuit</dt><dd>Une barre pour dix minutes. Vous voyez d’un coup d’œil quand bébé s’est sans doute réveillé.</dd></div>
+        <div><div class="view wakes" aria-hidden="true"><span class="states"><i>Calme</i><i>Agité</i><i>Semble réveillé</i></span></div><dt>Vous savez s’il se réveille</dt><dd>Les mouvements et le son donnent une réponse simple. Pas d’alarme pour ça.</dd></div>
+        <div><div class="view dark" aria-hidden="true"><img src="room.svg" alt=""><img class="clear" src="room.svg" alt=""><span class="edge"></span></div><dt>Vous voyez dans le noir*</dt><dd>Quand la chambre est sombre, l’app éclaircit l’image.</dd></div>
+        <div><div class="view closer" aria-hidden="true"><img src="room.svg" alt=""></div><dt>Vous regardez de plus près</dt><dd>Zoomez avec deux doigts pour voir son visage.</dd></div>
+      </dl>
+      <h3>Et aussi</h3>
+      <ul class="ticks"><li>Alarme si la caméra est perdue</li><li>Alertes et alarme à votre goût</li><li>Son actif, même écran verrouillé</li><li>Plusieurs appareils à la fois</li><li>Notification si la batterie est faible</li><li>Nuits gardées sur vos appareils</li></ul>
+      <p class="note">* Ce n’est pas une vision nocturne infrarouge. Le résultat dépend de la qualité de la caméra (celle d’un Mac voit moins bien dans le noir), et il faut un peu de lumière. Dans le noir complet, gardez une petite veilleuse.</p>
+      <p class="note">« Calme », « Agité » et « Semble réveillé » sont des estimations, pas une information de santé.</p>
     </section>
 
     <section class="stand">
       <div>
         <h2>L’iPhone Duo tient debout tout seul</h2>
         <p>Pliez-le à moitié et posez-le sur la table de nuit. Bébé est en haut, l’heure et les boutons sont en bas.</p>
-        <p>S’il y a du bruit, l’alerte descend du haut de l’écran. Bébé reste visible.</p>
-        <div class="tries" hidden><button class="button" type="button" id="noise" data-off="Faire du bruit" data-on="Arrêter l’alarme">Faire du bruit</button><button class="button quiet" type="button" id="fold" data-off="Plier" data-on="Déplier">Plier</button></div>
+        <p>Si bébé pleure, l’alerte descend du haut de l’écran. Bébé reste visible.</p>
+        <div class="tries" hidden><button class="button" type="button" id="noise" data-off="Simuler un pleur" data-on="Répondre OK">Simuler un pleur</button><button class="button quiet" type="button" id="fold" data-off="Plier" data-on="Déplier">Plier</button></div>
       </div>
       <div class="bedside" role="img" aria-label="Dessin : un iPhone Duo plié à moitié tient debout sur une table de nuit. Il montre bébé en haut, l’heure et les boutons en bas">
         <div class="duo" id="duo" data-open="true">
           <span class="table"></span><span class="cast"></span><span class="shine"></span>
           <div class="halves">
             <div class="half foot"><div class="face"><div class="glass"><b class="clock">21:42</b><span class="bars"></span><span class="knobs"><i><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="line" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 11 4a6.8 6.8 0 0 0 9 10.5Z"/></svg></i><i><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 7l1.5-2h5L16 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm4 2.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 5-2 6-2 8h16c0-2-2-3-2-8a6 6 0 0 0-6-6ZM10 19h4a2 2 0 0 1-4 0Z"/></svg></i></span></div></div><span class="rim"></span></div>
-            <div class="half lid"><div class="face"><div class="glass"><img class="crescent" src="icon.svg" alt=""><img class="room" src="room.svg" alt=""><span class="alert"><span>Il y a du bruit</span><em>Arrêter l’alarme</em></span></div></div><div class="face cover"><img src="icon.svg" alt=""></div><span class="rim"></span></div>
+            <div class="half lid"><div class="face"><div class="glass"><img class="crescent" src="icon.svg" alt=""><img class="room" src="room.svg" alt=""><span class="alert"><span>Bébé pleure</span><em>OK</em></span></div></div><div class="face cover"><img src="icon.svg" alt=""></div><span class="rim"></span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="secure">
+    <section class="secure" id="privacy">
       <h2>La vidéo reste entre vos appareils</h2>
       <div class="ways">
         <div><img src="secure-home.svg" alt="Dessin : deux iPhone sont reliés à l’intérieur de la maison, et Internet reste dehors, barré" width="560" height="300"><h3>À la maison, pas d’Internet</h3><p>L’image passe par votre Wi‑Fi, d’un appareil à l’autre. Elle ne quitte pas la maison et ne passe par aucun cloud.</p></div>
         <div><img src="secure-away.svg" alt="Dessin : un tunnel fermé par un cadenas relie l’iPhone de la maison à un autre au loin, sous Internet" width="560" height="300"><h3>Loin de la maison, par un tunnel chiffré</h3><p>C’est prévu, et seulement si vous le voulez. L’image traverse Internet chiffrée de bout en bout, avec l’app Tailscale sur les deux appareils. Eux seuls peuvent la lire.</p></div>
       </div>
-      <ul><li>Seuls les appareils que vous associez peuvent regarder</li><li>Une vidéo toujours chiffrée, même sur votre Wi‑Fi</li><li>Aucun enregistrement, et aucun compte à créer</li></ul>
+      <ul class="ticks"><li>Seuls les appareils que vous associez peuvent regarder</li><li>Une vidéo toujours chiffrée, même sur votre Wi‑Fi</li><li>Aucun enregistrement, et aucun compte à créer</li></ul>
     </section>
 
-    <section class="night">
-      <h2>Ce qu’il fait la nuit</h2>
-      <dl><div><div class="view dark" aria-hidden="true"><img src="room.svg" alt=""><img class="clear" src="room.svg" alt=""><span class="edge"></span></div><dt>Voir dans le noir*</dt><dd>Quand la chambre est sombre, l’app éclaircit l’image pour que vous voyiez bébé.</dd></div><div><div class="view sound" aria-hidden="true"><span class="bars"></span></div><dt>Entendre bébé</dt><dd>Le son arrive avec l’image. Une alerte vous prévient du bruit, et aussi quand la caméra s’arrête.</dd></div><div><div class="view closer" aria-hidden="true"><img src="room.svg" alt=""></div><dt>Voir de plus près</dt><dd>Zoomez avec deux doigts pour regarder son visage.</dd></div></dl>
-      <p class="note">* Ce n’est pas une vision nocturne infrarouge. Le résultat dépend de la qualité de la caméra (celle d’un Mac voit moins bien dans le noir), et il faut un peu de lumière. Dans le noir complet, gardez une petite veilleuse.</p>
-    </section>
-
-    <section class="price">
+    <section class="price" id="price">
       <div>
         <h2>Une fois, pour toute la maison</h2>
         <p class="amount">9,99 €</p>

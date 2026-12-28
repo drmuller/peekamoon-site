@@ -104,11 +104,11 @@ function whenSeen(element, action, share = 0.5) {
 }
 if (!movesLess.matches) {
   document.body.classList.add('waits');
-  for (const part of document.querySelectorAll('.home ol, .secure ul, .view')) {
+  for (const part of document.querySelectorAll('.home ol, .ticks, .view')) {
     whenSeen(part, () => part.classList.add('seen'), 0.6);
   }
   // A second look: the picture starts again when the mouse comes back, or on a tap.
-  for (const view of document.querySelectorAll('.view:not(.sound)')) {
+  for (const view of document.querySelectorAll('.view:is(.dark, .closer, .nights)')) {
     const replay = () => {
       view.classList.remove('seen');
       view.getBoundingClientRect(); // Applies the start before the movement begins again.
@@ -141,6 +141,31 @@ function soundBars(place, count, isLoud) {
     clearInterval(timer);
     if (entry.isIntersecting) timer = setInterval(step, 200);
   }).observe(place.closest('.duo, .view')); // Safari never sees what is inside a drawing in 3D.
+}
+
+// One night: c is calm, s is stirring and a is awake, for ten minutes each.
+const hours = document.querySelector('.hours');
+[...'sscccccccscccccaascccccccccsccccccccsccacccccccccscccs'].forEach((kind, at) => {
+  const bar = hours.appendChild(document.createElement('i'));
+  if (kind !== 'c') bar.className = kind === 'a' ? 'awake' : 'stirring';
+  bar.style.transitionDelay = `${at * 14}ms`;
+});
+
+// The three answers, one after the other, only while someone can see them.
+const states = document.querySelector('.states');
+let turn = 0;
+let turning = 0;
+function showState() {
+  const at = [0, 1, 2, 1][turn % 4];
+  states.style.setProperty('--at', at);
+  [...states.children].forEach((state, index) => state.classList.toggle('now', index === at));
+}
+showState();
+if (!movesLess.matches) {
+  new IntersectionObserver(([entry]) => {
+    clearInterval(turning);
+    if (entry.isIntersecting) turning = setInterval(() => { turn += 1; showState(); }, 2_200);
+  }).observe(states);
 }
 
 const duo = document.getElementById('duo');
