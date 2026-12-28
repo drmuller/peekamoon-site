@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+ .swing{transform-origin:676px 119px;animation:sway 4.7s ease-in-out infinite}
+ .charm{transform-origin:50% 0;transform-box:fill-box;animation:sway 3.3s -.75s ease-in-out infinite reverse}
+ .star{animation-duration:4s}
+ .cloud{animation-duration:3.7s}
+ @keyframes sway { 0%,100% { transform:rotate(-4deg) } 50% { transform:rotate(4deg) } }
+}
+</style>
+<defs>
+<linearGradient id="oak" x2=".3" y2="1"><stop stop-color="#fff3cd"/><stop offset=".38" stop-color="#f8b263"/><stop offset=".72" stop-color="#bc712f"/><stop offset="1" stop-color="#693216"/></linearGradient>
+<radialGradient id="honey" cx=".2" cy=".2" r=".9"><stop stop-color="#fff1ba"/><stop offset=".5" stop-color="#ffc05d"/><stop offset=".9" stop-color="#c47528"/><stop offset="1" stop-color="#874225"/></radialGradient>
+<radialGradient id="wool" cx=".3" cy=".25" r=".8"><stop stop-color="#fff6e9"/><stop offset=".65" stop-color="#f1d5bc"/><stop offset="1" stop-color="#9f725f"/></radialGradient>
+</defs>
+<g id="pendulum" class="swing" stroke="none" fill="url(#honey)">
+<path stroke="#eac192" stroke-width="3" d="M676 119V183"/>
+<circle cx="676" cy="123" r="6"/>
+<ellipse fill="none" cx="676" cy="195" rx="98" ry="18" stroke="#884322" stroke-width="13"/>
+<ellipse fill="none" cx="676" cy="191" rx="98" ry="18" stroke="url(#oak)" stroke-width="11"/>
+<g class="charm"><path stroke="#eac192" stroke-width="3" d="M591 202V266"/><path d="M602 260a32 32 0 1 0 19 51 29 29 0 0 1-19-51" stroke="#edab53"/></g>
+<g class="charm star"><path stroke="#eac192" stroke-width="3" d="M676 210V308"/><path d="M676 304l11 22 25 4-18 18 4 25-22-12-22 12 4-25-18-18 25-4Z" stroke="url(#oak)" stroke-width="6"/></g>
+<g class="charm cloud"><path stroke="#eac192" stroke-width="3" d="M759 202V255"/><path fill="url(#wool)" d="M735 300a17 17 0 0 1 0-34 24 24 0 0 1 46 2 16 16 0 0 1 0 32Z"/></g>
+</g></svg>

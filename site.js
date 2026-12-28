@@ -8,13 +8,14 @@ for (const place of document.querySelectorAll('[data-fill]')) {
 
 const moon = document.getElementById('moon');
 moon.addEventListener('click', () => {
-  const isOpen = moon.getAttribute('aria-pressed') !== 'true';
-  moon.setAttribute('aria-pressed', String(isOpen));
+  moon.classList.add('touched');
+  const lit = moon.getAttribute('aria-pressed') === 'true';
+  moon.setAttribute('aria-pressed', String(!lit));
 });
 
-// The headline names the chosen devices. Only its start is erased and typed: the end is the same for all four.
+// The headline names the chosen devices. Only its start is erased and typed: the ending stays in place.
 const punch = document.getElementById('punch');
-const sentences = ['iphone-iphone', 'iphone-mac', 'mac-iphone', 'mac-mac'].map((pair) => punch.getAttribute(`data-${pair}`));
+const sentences = Object.values(punch.dataset);
 let ending = sentences[0];
 while (!sentences.every((sentence) => sentence.endsWith(ending))) ending = ending.slice(1);
 
@@ -78,13 +79,15 @@ punch.replaceChildren(typed, untyped, ending);
 keepRoom();
 addEventListener('resize', keepRoom);
 
-// Each side can be an iPhone or a Mac: the page's data-films and data-watches decide which drawings show.
+// Both scenes inherit the same pair of devices.
 const swaps = document.querySelectorAll('.swap button');
 for (const swap of swaps) {
   swap.addEventListener('click', () => {
     const { side, device } = swap.dataset;
     if (document.body.dataset[side] === device) return;
     document.body.dataset[side] = device;
+    const role = side === 'films' ? '.camera' : '.viewer';
+    document.querySelector(`.stage ${role} b`).textContent = swap.textContent;
     for (const other of swaps) {
       if (other.dataset.side === side) other.setAttribute('aria-pressed', String(other.dataset.device === device));
     }
@@ -104,7 +107,7 @@ function whenSeen(element, action, share = 0.5) {
 }
 if (!movesLess.matches) {
   document.body.classList.add('waits');
-  for (const part of document.querySelectorAll('.home ol, .ticks, .view')) {
+  for (const part of document.querySelectorAll('.home ol, .ticks, .view, .houses, .ways img')) {
     whenSeen(part, () => part.classList.add('seen'), 0.6);
   }
   // A second look: the picture starts again when the mouse comes back, or on a tap.
@@ -188,7 +191,6 @@ function setNoise(on) {
   if (on) quiet = setTimeout(() => setNoise(false), 6_000);
 }
 function setOpen(open) {
-  if (!open) setNoise(false);
   duo.dataset.open = String(open);
   fold.textContent = open ? fold.dataset.off : fold.dataset.on;
 }
@@ -200,9 +202,7 @@ document.querySelector('.tries').hidden = false;
 let demo = 0; // The first noise comes by itself, unless someone has touched something.
 noise.addEventListener('click', () => {
   clearTimeout(demo);
-  if (isOpen()) return setNoise(!isLoud);
-  setOpen(true);
-  demo = setTimeout(() => setNoise(true), 1_900);
+  setNoise(!isLoud);
 });
 fold.addEventListener('click', () => {
   clearTimeout(demo);
@@ -219,15 +219,6 @@ if (!movesLess.matches) {
     setOpen(true);
     demo = setTimeout(() => setNoise(true), 4_200);
   });
-  // It turns a little towards the mouse.
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const halves = duo.querySelector('.halves');
-    duo.addEventListener('pointermove', (event) => {
-      const { left, width } = duo.getBoundingClientRect();
-      halves.style.setProperty('--turn', `${(((event.clientX - left) / width - 0.5) * -7).toFixed(2)}deg`);
-    });
-    duo.addEventListener('pointerleave', () => halves.style.removeProperty('--turn'));
-  }
 }
 
 const form = document.getElementById('form');

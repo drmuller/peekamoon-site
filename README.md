@@ -27,3 +27,11 @@ The form sends `email`, `would_buy` (`yes`, `maybe`, `no` or nothing) and `langu
 ## Go on if
 
 About 50 people sign up, and 5 out of 10 parents you talk to would pay €9.99.
+
+## Regional price estimates
+
+Both pages use €9.99 as the planned price. `pricing.js` estimates local equivalents
+from the browser time zone, falling back to the browser locale region for UTC.
+Unsupported regions keep the euro price. There is no network lookup.
+The ≈ amounts use a snapshot of [ECB reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html).
+Refresh the rates and date in `pricing.js` before launch or replace estimates with confirmed storefront prices.
