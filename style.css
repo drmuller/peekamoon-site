@@ -63,17 +63,23 @@ nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; 
 .stage { margin-bottom: 48px; }
 #moon { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: transform .3s var(--out); }
 #moon:active { transform: scale(.985); }
-#moon img { width: 100%; transition: filter 1.15s ease, opacity 1.15s ease; }
-#moon img:first-child { mask-image: radial-gradient(closest-side, black 86%, transparent); }
+#moon > img { width: 100%; transition: filter 1.15s ease, opacity 1.15s ease; }
+#moon > img { mask-image: radial-gradient(closest-side, black 86%, transparent); }
 .mobile, .lamp { position: absolute; inset: 0; }
-.mobile { filter: drop-shadow(3px 6px 5px #14082090); }
+/* Four still pictures with their shadow drawn in. A phone only turns them, so nothing is painted again while they move. */
+.mobile { transform-origin: 67.6% 11.9%; transition: opacity 1.15s ease; }
+.mobile img { position: absolute; }
+.mobile .hoop { left: 55.6%; top: 11.3%; width: 24%; }
+.mobile .crescent { left: 54.6%; top: 19.6%; width: 11.6%; transform-origin: 38.8% 3.5%; }
+.mobile .star { left: 62.2%; top: 20.4%; width: 13.2%; transform-origin: 40.9% 2.8%; }
+.mobile .cloud { left: 70%; top: 19.6%; width: 14%; transform-origin: 42.1% 4.0%; }
 .lamp {
   background: radial-gradient(ellipse 32% 43% at 29% 48%, #ffb73a52, transparent),
               radial-gradient(ellipse 24% 26% at 53% 54%, #ffda9526, transparent);
   mix-blend-mode: screen;
   transition: opacity 1.15s ease;
 }
-#moon[aria-pressed=false] img:first-child { filter: brightness(.46) saturate(.65) hue-rotate(-14deg); }
+#moon[aria-pressed=false] > img { filter: brightness(.46) saturate(.65) hue-rotate(-14deg); }
 #moon[aria-pressed=false] .mobile { opacity: .55; }
 #moon[aria-pressed=false] .lamp { opacity: 0; }
 #moon[aria-pressed=false] ~ .viewer .screen { filter: brightness(.62) saturate(.72); }
@@ -143,9 +149,14 @@ body:not([data-films=iphone]) .films-iphone, body:not([data-films=ipad]) .films-
   mask-composite: intersect;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #moon[aria-pressed=true]:not(.touched) img:first-child { animation: light 1.55s ease-out backwards; }
+  #moon[aria-pressed=true]:not(.touched) > img { animation: light 1.55s ease-out backwards; }
   #moon:not(.touched) .lamp { animation: warm 1.55s ease-out backwards; }
   #moon:not(.touched) ~ .viewer .screen { animation: light .8s .8s ease-out backwards; }
+  .mobile { animation: sway 4.7s ease-in-out infinite; will-change: transform; }
+  .mobile img:not(.hoop) { animation: sway 3.3s -.75s ease-in-out infinite reverse; will-change: transform; }
+  .mobile img.star { animation-duration: 4s; }
+  .mobile img.cloud { animation-duration: 3.7s; }
+  @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
   .houses, .ways img { transition: filter 1.4s var(--out); }
   .waits .houses:not(.seen), .waits .ways img:not(.seen) { filter: brightness(.52) saturate(.55); }
   @keyframes light { from { filter: brightness(.42) saturate(.55); } }
