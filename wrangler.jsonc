@@ -1,0 +1,6 @@
+// Tells Cloudflare to serve these files as they are. There is nothing to build.
+{
+  "name": "peekamoon",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
