@@ -1,11 +1,4 @@
-const config = window.PEEKAMOON ?? {};
-const isReady = ['form', 'service', 'contact', 'publisher', 'host'].every((name) => config[name]);
-// The sign-up stays hidden until config.js is complete, so nobody fills in a form that sends nothing.
-for (const part of document.querySelectorAll('[data-signup]')) part.hidden = !isReady;
-for (const place of document.querySelectorAll('[data-fill]')) {
-  place.textContent = config[place.dataset.fill] || `[${place.dataset.missing}]`;
-}
-
+// fill.js runs first and gives `config`.
 const moon = document.getElementById('moon');
 moon.addEventListener('click', () => {
   moon.classList.add('touched');

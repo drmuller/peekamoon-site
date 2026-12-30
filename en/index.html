@@ -7,8 +7,22 @@
   <meta name="description" content="One device films the baby, the other stays with you: iPhone, iPad or Mac, in any mix. A private video baby monitor with no subscription and no account, on your home Wi-Fi.">
   <meta property="og:title" content="Peekamoon: two iPhones make a baby monitor">
   <meta property="og:description" content="One device films the baby, the other stays with you: iPhone, iPad or Mac, in any mix. A private video baby monitor with no subscription and no account, on your home Wi-Fi.">
+  <link rel="canonical" href="https://peekamoon.app/en/">
+  <link rel="alternate" hreflang="fr" href="https://peekamoon.app/">
+  <link rel="alternate" hreflang="en" href="https://peekamoon.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://peekamoon.app/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peekamoon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://peekamoon.app/en/">
+  <meta property="og:image" content="https://peekamoon.app/share-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Peekamoon, the private video baby monitor: a nursery at night">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#181428">
   <link rel="icon" href="../icon.svg">
+  <link rel="apple-touch-icon" href="../icon-180.png">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body data-films="iphone" data-watches="iphone">
@@ -45,7 +59,7 @@
             <button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button>
           </div>
         </div>
-        <a class="button" href="#signup" data-signup hidden>Tell me when it’s out</a>
+        <a class="button" href="#signup" data-needs="form service contact publisher host" hidden>Tell me when it’s out</a>
         <p class="soon">Planned for March 2027. <span data-price>€9.99</span> once, for your whole home.</p>
       </div>
       <div class="stage">
@@ -102,12 +116,12 @@
 
     <section class="stand">
       <div>
-        <h2>An iPhone Duo stands by itself</h2>
-        <p>Fold it halfway and put it on your bedside table. The baby is above, the time and the buttons are below.</p>
+        <h2>Folded halfway, it stands by itself</h2>
+        <p>Peekamoon is ready for iPhone Duo. Put it on your bedside table. The baby is above, the time and the buttons are below.</p>
         <p>If your baby cries, the alert comes down from the top of the screen. When folded, the outer screen shows both your baby and the alert.</p>
         <div class="tries" hidden><button class="button" type="button" id="noise" data-off="Play a cry" data-on="Answer OK">Play a cry</button><button class="button quiet" type="button" id="fold" data-off="Fold it" data-on="Unfold it">Fold it</button></div>
       </div>
-      <div class="bedside" role="img" aria-label="Drawing: an iPhone Duo folded halfway stands on a bedside table. It shows the baby above, and the time and buttons below">
+      <div class="bedside" role="img" aria-label="Drawing: a folding phone, folded halfway, stands on a bedside table. It shows the baby above, and the time and buttons below">
         <div class="duo" id="duo" data-open="true">
           <span class="table"></span><span class="cast"></span><span class="shine"></span>
           <div class="halves">
@@ -129,6 +143,7 @@
         <div><img src="../remote.webp" alt="A locked tunnel connects two houses" width="1774" height="887" loading="lazy"><h3>Out for the evening, as an option</h3><p>Planned as a monthly option, off until you turn it on. The picture crosses the internet encrypted. Nobody else can read it, not even us.</p></div>
       </div>
       <ul class="ticks"><li>Only devices you pair can watch</li><li>Video that is always encrypted, even on your Wi‑Fi</li><li>No recordings, and no account to create</li></ul>
+      <p class="note"><a href="privacy/">Read the privacy page</a></p>
     </section>
 
     <section class="price" id="price">
@@ -145,10 +160,10 @@
       </div>
     </section>
 
-    <section class="signup" id="signup" data-signup hidden>
+    <section class="signup" id="signup" data-needs="form service contact publisher host" hidden>
       <div>
         <h2>Hear when it’s out</h2>
-        <p>One email when it’s released, and maybe one question before that. Nothing else.</p>
+        <p>One email when it’s released, and maybe one question before that. Nothing else. <a href="privacy/">Your data</a></p>
       </div>
       <form id="form" method="post" novalidate data-sending="Sending…" data-done="You’re on the list. We’ll email you when it’s out." data-bad="Check your email address, for example name@example.com." data-fail="Sign-up didn’t work. Check your connection and try again." data-draft="Draft: sign-up isn’t connected yet. Nothing was sent.">
         <label for="email">Your email</label>
@@ -165,12 +180,12 @@
     </section>
   </main>
   <footer>
-    <h2>Your data</h2>
-    <p data-signup hidden>Your email and answer are used only to contact you about Peekamoon. They go through our form service, <span data-fill="service" data-missing="to be completed">to be completed</span>. They are deleted 6 months after release, or as soon as you ask at <span data-fill="contact" data-missing="to be completed">to be completed</span>. You can also complain to your data protection authority.</p>
+    <nav aria-label="Information"><a href="privacy/">Privacy</a><a href="support/">Help</a><a href="support/#legal" data-needs="contact publisher address host" hidden>Legal notice</a></nav>
     <p>This site uses no cookies and no analytics.</p>
-    <p data-signup hidden>Publisher: <span data-fill="publisher" data-missing="to be completed">to be completed</span>. Host: <span data-fill="host" data-missing="to be completed">to be completed</span>.</p>
+    <p>iPhone, iPad, iPadOS, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. iOS is a trademark of Cisco in the U.S. and other countries and is used under license. Peekamoon is independent of Apple.</p>
   </footer>
   <script src="../config.js"></script>
+  <script src="../fill.js"></script>
   <script src="../pricing.js"></script>
   <script src="../site.js"></script>
 </body>

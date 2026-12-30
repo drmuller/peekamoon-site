@@ -1,7 +1,7 @@
 # The Peekamoon site
 
-One page in French (`index.html`) and English (`en/index.html`), to find out whether parents want the app.
-There is nothing to build. It uses no cookies and loads nothing from other sites.
+The site in French (`/`) and English (`/en/`): the home page, a privacy page and a help page with the contact and the legal
+notice. There is nothing to build. It uses no cookies and loads nothing from other sites.
 
 To see it on your computer, run this in this folder:
 
@@ -13,16 +13,37 @@ Then open http://localhost:4173.
 
 ## Before it goes online
 
-1. Create a form at a service that accepts sign-ups from a web page, such as Formspree. Choose one that suits EU
-   privacy rules, and turn on its spam filter.
-2. Buy the web address and set up an email address on it.
-3. Fill in the five lines of `config.js`. The sign-up form and button stay hidden until
-   all five are there.
-4. Read "Your data" at the bottom of both pages. Change it if it doesn't match what you will really do.
-5. Upload the content of this folder to a static host, such as Cloudflare Pages or Netlify.
-6. Sign up with your own email on both pages, and check that both arrive.
+1. Put the site on its address, https://peekamoon.app. If it changes, change it in every `.html` file, `robots.txt` and
+   `sitemap.xml`. On Cloudflare, `wrangler.jsonc` says what to serve and `_headers` holds the security policy.
+2. Set up an email address on it, and write to it from outside to check that it arrives.
+3. Fill in `config.js`. Each part of the site stays hidden until the lines it needs are there. The legal notice shows a
+   business address and a phone number to everyone, so choose ones you can make public.
+4. Read the privacy page in both languages. Change it whenever the app or the site does something new, and change its date.
 
-The form sends `email`, `would_buy` (`yes`, `maybe`, `no` or nothing) and `language`.
+The sign-up form is optional. It needs a form service that suits EU privacy rules, with its spam filter on. Add the address
+of that service to `connect-src` in `_headers`, or the browser blocks the form. Then sign up on both pages and check that both
+arrive. The form sends `email`, `would_buy` (`yes`, `maybe`, `no` or nothing) and `language`.
+
+## What Apple asks for
+
+| In App Store Connect | French | English |
+|---|---|---|
+| Privacy policy URL (required) | https://peekamoon.app/confidentialite/ | https://peekamoon.app/en/privacy/ |
+| Support URL (required) | https://peekamoon.app/aide/ | https://peekamoon.app/en/support/ |
+| Marketing URL | https://peekamoon.app/ | https://peekamoon.app/en/ |
+
+- The help page must show a way to reach you, so `contact` must be filled in before the app is sent.
+- The app itself must also link to the privacy page.
+- Apple doesn't allow drawings of its products in marketing. The drawings here are plain devices: don't add an Apple logo,
+  a camera cutout or a real product's shape.
+
+## On release day
+
+1. Replace "Planned for March 2027" and the sign-up with Apple's own badge, one per page, linked to the App Store page. Use it
+   as it is, at least 40 px high. Don't show it before the app is there.
+2. Add to the home pages: `<meta name="apple-itunes-app" content="app-id=THE_NUMBER">`.
+3. Add "App Store" and the Apple logo to the line about trademarks.
+4. Replace "planned price" with the real one, and check `pricing.js`.
 
 ## Go on if
 

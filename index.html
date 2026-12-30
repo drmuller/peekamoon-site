@@ -3,12 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peekamoon : deux iPhone suffisent pour faire un babyphone</title>
-  <meta name="description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone, iPad ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison.">
-  <meta property="og:title" content="Peekamoon : deux iPhone suffisent pour faire un babyphone">
-  <meta property="og:description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone, iPad ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison.">
+  <title>Peekamoon : deux iPhone suffisent pour faire un babyphone</title>
+  <meta name="description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone, iPad ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison.">
+  <meta property="og:title" content="Peekamoon : deux iPhone suffisent pour faire un babyphone">
+  <meta property="og:description" content="Un appareil filme bébé, l’autre reste avec vous : iPhone, iPad ou Mac, au choix. Un babyphone vidéo privé, sans abonnement ni compte, sur le Wi-Fi de la maison.">
+  <link rel="canonical" href="https://peekamoon.app/">
+  <link rel="alternate" hreflang="fr" href="https://peekamoon.app/">
+  <link rel="alternate" hreflang="en" href="https://peekamoon.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://peekamoon.app/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peekamoon">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://peekamoon.app/">
+  <meta property="og:image" content="https://peekamoon.app/share-fr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Peekamoon, le babyphone vidéo privé : une chambre d’enfant la nuit">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#181428">
   <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-films="iphone" data-watches="iphone">
@@ -45,7 +59,7 @@
             <button type="button" data-side="watches" data-device="mac" aria-pressed="false">Mac</button>
           </div>
         </div>
-        <a class="button" href="#signup" data-signup hidden>Prévenez-moi</a>
+        <a class="button" href="#signup" data-needs="form service contact publisher host" hidden>Prévenez-moi</a>
         <p class="soon">Sortie prévue en mars 2027. <span data-price>9,99 €</span> une seule fois, pour toute la maison.</p>
       </div>
       <div class="stage">
@@ -97,17 +111,17 @@
       <h3>Et aussi</h3>
       <ul class="ticks"><li>Alarme si la caméra est perdue</li><li>Alertes et alarme à votre goût</li><li>Son actif, même écran verrouillé</li><li>Plusieurs appareils à la fois</li><li>Notification si la batterie est faible</li><li>Nuits gardées sur vos appareils</li></ul>
       <p class="note">* Ce n’est pas une vision nocturne infrarouge. Le résultat dépend de la qualité de la caméra (celle d’un Mac voit moins bien dans le noir), et il faut un peu de lumière. Dans le noir complet, gardez une petite veilleuse.</p>
-      <p class="note">« Calme », « Agité » et « Semble réveillé » sont des estimations, pas une information de santé.</p>
+      <p class="note">« Calme », « Agité » et « Semble réveillé » sont des estimations, pas une information de santé.</p>
     </section>
 
     <section class="stand">
       <div>
-        <h2>L’iPhone Duo tient debout tout seul</h2>
-        <p>Pliez-le à moitié et posez-le sur la table de nuit. Bébé est en haut, l’heure et les boutons sont en bas.</p>
-        <p>Si bébé pleure, l’alerte descend du haut de l’écran. Même plié, l’iPhone affiche bébé et l’alerte sur l’écran extérieur.</p>
+        <h2>Plié à moitié, il tient debout tout seul</h2>
+        <p>Peekamoon est prêt pour l’iPhone Duo. Posez‑le sur la table de nuit. Bébé est en haut, l’heure et les boutons sont en bas.</p>
+        <p>Si bébé pleure, l’alerte descend du haut de l’écran. Même plié, il affiche bébé et l’alerte sur l’écran extérieur.</p>
         <div class="tries" hidden><button class="button" type="button" id="noise" data-off="Simuler un pleur" data-on="Répondre OK">Simuler un pleur</button><button class="button quiet" type="button" id="fold" data-off="Plier" data-on="Déplier">Plier</button></div>
       </div>
-      <div class="bedside" role="img" aria-label="Dessin : un iPhone Duo plié à moitié tient debout sur une table de nuit. Il montre bébé en haut, l’heure et les boutons en bas">
+      <div class="bedside" role="img" aria-label="Dessin : un téléphone pliable, plié à moitié tient debout sur une table de nuit. Il montre bébé en haut, l’heure et les boutons en bas">
         <div class="duo" id="duo" data-open="true">
           <span class="table"></span><span class="cast"></span><span class="shine"></span>
           <div class="halves">
@@ -129,32 +143,33 @@
         <div><img src="remote.webp" alt="Un tunnel fermé par un cadenas relie deux maisons" width="1774" height="887" loading="lazy"><h3>Sortis pour la soirée, en option</h3><p>Prévu en option mensuelle, éteinte par défaut. L’image traverse Internet chiffrée. Personne d’autre ne peut la lire, pas même nous.</p></div>
       </div>
       <ul class="ticks"><li>Seuls les appareils que vous associez peuvent regarder</li><li>Une vidéo toujours chiffrée, même sur votre Wi‑Fi</li><li>Aucun enregistrement, et aucun compte à créer</li></ul>
+      <p class="note"><a href="confidentialite/">Lire la page Confidentialité</a></p>
     </section>
 
     <section class="price" id="price">
       <div>
         <h2>Une fois, pour toute la maison</h2>
         <p class="amount" data-price>9,99 €</p>
-        <p>Une seule personne paie. Les autres téléchargent l’app gratuitement et scannent votre code : l’autre parent, un grand-parent, la nounou.</p>
+        <p>Une seule personne paie. Les autres téléchargent l’app gratuitement et scannent votre code : l’autre parent, un grand-parent, la nounou.</p>
         <p>Pas d’abonnement pour l’utiliser à la maison. C’est le prix prévu, et rien ne vous sera demandé maintenant.</p>
       </div>
       <div>
         <h3>Ce qu’il vous faut</h3>
-        <ul><li>Deux appareils, au choix : iPhone (iOS 18 ou plus récent), iPad (iPadOS 18 ou plus récent), Mac (macOS 15 ou plus récent)</li><li>Le même Wi‑Fi pour les deux, pas un réseau invité</li><li>Une prise près de l’appareil qui filme, avec Peekamoon ouvert</li></ul>
+        <ul><li>Deux appareils, au choix : iPhone (iOS 18 ou plus récent), iPad (iPadOS 18 ou plus récent), Mac (macOS 15 ou plus récent)</li><li>Le même Wi‑Fi pour les deux, pas un réseau invité</li><li>Une prise près de l’appareil qui filme, avec Peekamoon ouvert</li></ul>
         <p>Peekamoon aide à voir et entendre. Il ne surveille ni la respiration ni la santé, et ne remplace pas votre présence.</p>
       </div>
     </section>
 
-    <section class="signup" id="signup" data-signup hidden>
+    <section class="signup" id="signup" data-needs="form service contact publisher host" hidden>
       <div>
         <h2>Soyez prévenu de la sortie</h2>
-        <p>Un e-mail à la sortie, et peut-être une question avant. Rien d’autre.</p>
+        <p>Un e-mail à la sortie, et peut-être une question avant. Rien d’autre. <a href="confidentialite/">Vos données</a></p>
       </div>
-      <form id="form" method="post" novalidate data-sending="Envoi…" data-done="C’est noté. Vous recevrez un e-mail à la sortie." data-bad="Vérifiez votre adresse e-mail, par exemple nom@exemple.fr." data-fail="L’inscription n’a pas fonctionné. Vérifiez votre connexion et réessayez." data-draft="Brouillon : l’inscription n’est pas encore branchée. Rien n’a été envoyé.">
+      <form id="form" method="post" novalidate data-sending="Envoi…" data-done="C’est noté. Vous recevrez un e-mail à la sortie." data-bad="Vérifiez votre adresse e-mail, par exemple nom@exemple.fr." data-fail="L’inscription n’a pas fonctionné. Vérifiez votre connexion et réessayez." data-draft="Brouillon : l’inscription n’est pas encore branchée. Rien n’a été envoyé.">
         <label for="email">Votre e-mail</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="status">
         <fieldset>
-          <legend>À <span data-price>9,99 €</span>, l’achèteriez-vous ? (facultatif)</legend>
+          <legend>À <span data-price>9,99 €</span>, l’achèteriez-vous ? (facultatif)</legend>
           <label><input type="radio" name="would_buy" value="yes">Oui</label><label><input type="radio" name="would_buy" value="maybe">Peut-être</label><label><input type="radio" name="would_buy" value="no">Non</label>
         </fieldset>
         <input type="hidden" name="language" value="fr">
@@ -165,12 +180,12 @@
     </section>
   </main>
   <footer>
-    <h2>Vos données</h2>
-    <p data-signup hidden>Votre e-mail et votre réponse servent uniquement à vous parler de Peekamoon. Ils passent par notre service de formulaire, <span data-fill="service" data-missing="à compléter">à compléter</span>. Ils seront supprimés 6 mois après la sortie, ou dès que vous le demandez à <span data-fill="contact" data-missing="à compléter">à compléter</span>. Vous pouvez aussi vous adresser à la CNIL.</p>
+    <nav aria-label="Informations"><a href="confidentialite/">Confidentialité</a><a href="aide/">Aide</a><a href="aide/#mentions" data-needs="contact publisher address host" hidden>Mentions légales</a></nav>
     <p>Ce site n’utilise ni cookie ni outil de mesure.</p>
-    <p data-signup hidden>Éditeur : <span data-fill="publisher" data-missing="à compléter">à compléter</span>. Hébergeur : <span data-fill="host" data-missing="à compléter">à compléter</span>.</p>
+    <p>iPhone, iPad, iPadOS, Mac et macOS sont des marques d’Apple Inc., déposées aux États‑Unis et dans d’autres pays et régions. iOS est une marque de Cisco aux États‑Unis et dans d’autres pays, utilisée sous licence. Peekamoon est indépendant d’Apple.</p>
   </footer>
   <script src="config.js"></script>
+  <script src="fill.js"></script>
   <script src="pricing.js"></script>
   <script src="site.js"></script>
 </body>
