@@ -1,0 +1,27 @@
+# Peekamoon
+
+> Peekamoon is a private video baby monitor app for iPhone, iPad and Mac. One device films the baby. The others, up to five, show the picture and play the sound over the home Wi-Fi.
+
+- Status: not released yet. Planned for March 2027 on the App Store.
+- Planned price: €9.99 once for the whole home. No subscription to use it at home.
+- Needs: at least two devices on the same Wi-Fi, with iOS 18, iPadOS 18, macOS 15 or later. There is no Android version.
+- Internet: needed only to download and buy the app. Picture and sound stay on the home Wi-Fi, encrypted.
+- Privacy: no account, no cloud, no recordings. The developer receives no data from the app.
+- Alerts: recognizes crying and plays it live, sounds an alarm if the camera is lost, and notifies when the battery is low.
+- At night: brightens a dim room. It isn't infrared night vision, so it needs a small night light.
+- Limits: it doesn't track breathing or health, and it isn't a medical device. It doesn't replace an adult nearby.
+- Watching from outside the home isn't possible today. It is planned as an optional monthly extra.
+
+## English
+
+- [Home](https://peekamoon.app/en/): what the app does, price and requirements
+- [Use an old iPhone as a baby monitor](https://peekamoon.app/en/old-iphone-baby-monitor/): what you need, setup and how to choose an app
+- [Help](https://peekamoon.app/en/support/): common questions and contact
+- [Privacy](https://peekamoon.app/en/privacy/): what stays on the devices
+
+## Français
+
+- [Accueil](https://peekamoon.app/) : ce que fait l'app, le prix et les appareils
+- [Transformer un ancien iPhone en babyphone](https://peekamoon.app/ancien-iphone-babyphone/) : le matériel, la préparation et le choix de l'app
+- [Aide](https://peekamoon.app/aide/) : questions courantes et contact
+- [Confidentialité](https://peekamoon.app/confidentialite/) : ce qui reste sur les appareils

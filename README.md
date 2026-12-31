@@ -37,13 +37,21 @@ arrive. The form sends `email`, `would_buy` (`yes`, `maybe`, `no` or nothing) an
 - Apple doesn't allow drawings of its products in marketing. The drawings here are plain devices: don't add an Apple logo,
   a camera cutout or a real product's shape.
 
+## Being found
+
+- Each page has its own title, description and address for both languages, and the home pages and guides describe themselves
+  in `application/ld+json`. Keep that text the same as what the page shows.
+- `llms.txt` sums up the site for AI agents. Update it with the home page: price, date, devices.
+- After a real change to a page, change its date in `sitemap.xml`.
+
 ## On release day
 
 1. Replace "Planned for March 2027" and the sign-up with Apple's own badge, one per page, linked to the App Store page. Use it
    as it is, at least 40 px high. Don't show it before the app is there.
 2. Add to the home pages: `<meta name="apple-itunes-app" content="app-id=THE_NUMBER">`.
 3. Add "App Store" and the Apple logo to the line about trademarks.
-4. Replace "planned price" with the real one, and check `pricing.js`.
+4. Replace "planned price" with the real one, and check `pricing.js`. Update the guides and `llms.txt` too.
+5. Add the price (`offers`) and the App Store address (`installUrl`) to the `SoftwareApplication` part of the home pages.
 
 ## Go on if
 

@@ -344,9 +344,10 @@ input[type="radio"] { width: 22px; height: 22px; margin: 0; accent-color: var(--
 .text section { padding: 0; }
 .text h1 { font-size: clamp(38px, 5vw, 56px); }
 .text h2 { margin-top: 44px; font-size: 26px; line-height: 1.2; letter-spacing: 0; }
-.text :is(p, ul) { margin-top: 10px; }
+.text :is(p, ul, ol) { margin-top: 10px; }
 .text .lead { margin-top: 20px; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; }
-.text ul { padding-left: 1.2em; list-style: disc; }
+.text :is(ul, ol) { padding-left: 1.2em; list-style: disc; }
+.text ol { list-style: decimal; }
 .text li + li { margin-top: 6px; }
 .text li::marker { color: var(--moon); }
 .text .button { margin-top: 20px; }
